@@ -234,6 +234,43 @@ export async function upsertCustomer(input: {
   return customer;
 }
 
+/**
+ * Set (or clear with null) only the customer's pay-by date, keeping every other
+ * field. The credit-entry "Will pay on" picker uses this: upsertCustomer() is a
+ * full replace (phone/note missing = cleared), so calling it with just
+ * { id, name, dueAt } wiped the customer's WhatsApp number and note.
+ */
+export async function setCustomerDueAt(id: string, dueAt: number | null): Promise<Customer | undefined> {
+  const db = await getDb();
+  const existing = await db.get('customers', id);
+  if (!existing || existing.deletedAt) return undefined;
+  const customer: Customer = { ...existing, updatedAt: Date.now() };
+  if (dueAt === null) delete customer.dueAt;
+  else customer.dueAt = dueAt;
+  await db.put('customers', customer);
+  await enqueueOutbox('customer', customer.id, 'upsert', customer);
+  await touchLocalChange();
+  return customer;
+}
+
+/**
+ * Pay-by date to store when a credit sale is recorded. A picked date wins.
+ * With no date picked: if the customer owed nothing before this sale and the
+ * old date has already passed, that date belonged to a settled debt, so it is
+ * cleared (otherwise the new credit shows DATE PASSED at once and the reminder
+ * says "now overdue"). Returns undefined when nothing should change.
+ */
+export function dueAtForCreditSale(opts: {
+  pickedDueAt: number | null;
+  existingDueAt?: number;
+  balanceBeforeKobo: number | null;
+  now?: number;
+}): number | null | undefined {
+  if (opts.pickedDueAt) return opts.pickedDueAt;
+  if (!opts.existingDueAt || opts.balanceBeforeKobo == null || opts.balanceBeforeKobo > 0) return undefined;
+  return dueDayDiff(opts.existingDueAt, opts.now ?? Date.now()) < 0 ? null : undefined;
+}
+
 export async function softDeleteCustomer(id: string): Promise<void> {
   const db = await getDb();
   const existing = await db.get('customers', id);

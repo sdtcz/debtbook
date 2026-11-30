@@ -8,8 +8,9 @@ import {
   getCustomerBalance,
   getShop,
   isOverdue,
+  dueAtForCreditSale,
+  setCustomerDueAt,
   softDeleteEntry,
-  upsertCustomer,
 } from '../db/repo';
 import { useLocale } from '../hooks/useLocale';
 import type { Customer, Entry, EntryType } from '../lib/types';
@@ -113,8 +114,14 @@ export function EntryFormPage({ customerId, initialType, toast }: Props) {
       });
       notifyChanged();
       if (type === 'credit') {
-        if (dueAt && customer) {
-          await upsertCustomer({ id: customer.id, name: customer.name, dueAt });
+        if (customer) {
+          // Only the pay-by date changes: phone and note stay as they are.
+          const nextDue = dueAtForCreditSale({
+            pickedDueAt: dueAt,
+            existingDueAt: customer.dueAt,
+            balanceBeforeKobo: balanceKobo,
+          });
+          if (nextDue !== undefined) await setCustomerDueAt(customer.id, nextDue);
         }
         const [bal, shop] = await Promise.all([getCustomerBalance(customerId), getShop()]);
         setReceiptStep({ entry, balanceKobo: bal.balanceKobo, shopName: shop?.name || '' });
