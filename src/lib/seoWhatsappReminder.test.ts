@@ -25,7 +25,7 @@ describe('/whatsapp-payment-reminder static page', () => {
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     expect(blocks.map((b) => b['@type']).sort()).toEqual(['BreadcrumbList', 'FAQPage', 'SoftwareApplication']);
     const faq = blocks.find((b) => b['@type'] === 'FAQPage');
-    expect(faq.mainEntity.length).toBe(4);
+    expect(faq.mainEntity.length).toBe(5);
     for (const q of faq.mainEntity) expect(html).toContain(`<h3>${q.name}</h3>`);
   });
 
@@ -38,10 +38,10 @@ describe('/whatsapp-payment-reminder static page', () => {
     expect(html).not.toMatch(/kippa|oKash|khatabook|vyapar/i);
   });
 
-  it('shows 4 copyable English templates as plain text (no JS needed) plus Hausa and Yoruba ones', () => {
+  it('shows 5 copyable English templates as plain text (no JS needed) plus Hausa and Yoruba ones', () => {
     const en = html.split('<section id="ha"')[0];
-    expect((en.match(/<p class="msg">/g) || []).length).toBe(4);
-    expect((html.match(/<p class="msg">/g) || []).length).toBe(8);
+    expect((en.match(/<p class="msg">/g) || []).length).toBe(5);
+    expect((html.match(/<p class="msg">/g) || []).length).toBe(9);
     expect(html).toMatch(/\.msg\{[^}]*user-select:all/);
     expect(scripts().length).toBe(1); // only the ?src passthrough, no beacon, no copy script
     expect(html).not.toContain('<script src');
@@ -50,14 +50,14 @@ describe('/whatsapp-payment-reminder static page', () => {
 
   it('gives every template a no-JS "Send on WhatsApp" wa.me link with the exact message prefilled', () => {
     const cards = [...html.matchAll(/<div class="tpl">\s*<h3>[^<]+<\/h3>\s*<p class="msg">([^<]+)<\/p>\s*<a class="wa" href="([^"]+)" target="_blank" rel="noopener">[\s\S]*?<\/a>\s*<\/div>/g)];
-    expect(cards.length).toBe(8);
+    expect(cards.length).toBe(9);
     for (const [, msg, href] of cards) {
       expect(href.startsWith('https://wa.me/?text=')).toBe(true);
       expect(decodeURIComponent(href.slice('https://wa.me/?text='.length))).toBe(msg.replace(/&amp;/g, '&'));
     }
     expect(html).toMatch(/\.wa\{[^}]*min-height:48px/);
     const label = (lang: string) => (html.split(`<section id="${lang}"`)[1].split('</section>')[0].match(/<\/svg>([^<]+)<\/a>/g) || []).length;
-    expect([label('en'), label('ha'), label('yo')]).toEqual([4, 2, 2]);
+    expect([label('en'), label('ha'), label('yo')]).toEqual([5, 2, 2]);
     expect(html).toContain('Aika a WhatsApp');
     expect(html).toContain('Fi ránṣẹ́ lórí WhatsApp');
     expect(html).toContain('Nothing is sent until you tap send.');
