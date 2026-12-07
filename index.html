@@ -41,10 +41,27 @@
       #boot small{font:600 1rem/1.4 system-ui,sans-serif;color:#0f766e;opacity:0;animation:bootretry 0s 15s forwards}
       @keyframes bootretry{to{opacity:1}}
     </style>
+    <noscript><style>#boot{display:none}#nojs{max-width:36rem;margin:0 auto;padding:24px 16px;font:1rem/1.5 system-ui,-apple-system,Roboto,sans-serif;color:#1c1917}#nojs h1{color:#0f766e;font-size:1.5rem;line-height:1.25}#nojs a{color:#0f766e;font-weight:600}#nojs li{margin:6px 0}</style></noscript>
   </head>
   <body>
     <div id="app"></div>
     <div id="boot"><img src="/icons/icon.svg" width="64" height="64" alt="" />BashiBook<i></i><small>Slow network? Reload the page to try again.</small></div>
+    <noscript>
+      <main id="nojs">
+        <h1>BashiBook: free credit book app for your shop</h1>
+        <p>Record who owes you, send WhatsApp reminders and collect your money. Your book stays on your phone and works offline once opened. Free to start.</p>
+        <p>BashiBook needs JavaScript to run. Turn it on in your browser, then reload this page.</p>
+        <h2>Free guides for small shops</h2>
+        <nav aria-label="Free guides">
+          <ul>
+            <li><a href="/credit-book-format">Credit book format (with example)</a></li>
+            <li><a href="/whatsapp-payment-reminder">WhatsApp payment reminder messages</a></li>
+            <li><a href="/credit-book-app">Free credit book app for small shops</a></li>
+            <li><a href="/help">Help &amp; FAQ</a></li>
+          </ul>
+        </nav>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
