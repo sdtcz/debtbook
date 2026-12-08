@@ -12,6 +12,8 @@ import {
 } from '../lib/growth';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import type { ChaseAllSheet as ChaseAllSheetType } from '../components/ChaseAllSheet';
+import type { QuickAddSheet as QuickAddSheetType } from '../components/QuickAddSheet';
+import { qa } from '../i18n/quickAddStrings';
 import { StatusBadge } from '../components/StatusBadge';
 import {
   creditLimitStatus,
@@ -143,6 +145,8 @@ export function HomePage({ locked, toast }: Props) {
   const [chasedIds, setChasedIds] = useState<Set<string>>(() => new Set());
   const [week, setWeek] = useState<WeeklyCollected | null>(null);
   const [chaseSheetOpen, setChaseSheetOpen] = useState(false);
+  const [quickOpen, setQuickOpen] = useState(false);
+  const [QuickAddSheet, setQuickAddSheet] = useState<typeof QuickAddSheetType | null>(null);
   // Code-split: the chase-all sheet loads on first open (keeps Home's first load small on 2G).
   const [ChaseAllSheet, setChaseAllSheet] = useState<typeof ChaseAllSheetType | null>(null);
   const [inviteHidden, setInviteHidden] = useState(() => inviteCardDismissed());
@@ -306,6 +310,19 @@ export function HomePage({ locked, toast }: Props) {
         .then((m) => setChaseAllSheet(() => m.ChaseAllSheet))
         .catch(() => {
           setChaseSheetOpen(false);
+          notify(t('common.loadFailedTitle'));
+        });
+    }
+  };
+
+  // Quick add: the sheet (and the parser) load on first tap, so Home stays light.
+  const openQuickAdd = () => {
+    setQuickOpen(true);
+    if (!QuickAddSheet) {
+      import('../components/QuickAddSheet')
+        .then((m) => setQuickAddSheet(() => m.QuickAddSheet))
+        .catch(() => {
+          setQuickOpen(false);
           notify(t('common.loadFailedTitle'));
         });
     }
@@ -514,6 +531,18 @@ export function HomePage({ locked, toast }: Props) {
               ›
             </span>
           </a>
+        )}
+
+        {!locked && (
+          <button type="button" class="qa-launch" onClick={openQuickAdd}>
+            <span class="qa-launch-ic" aria-hidden="true">
+              +
+            </span>
+            <span class="qa-launch-text">
+              <b>{qa('qa.launch')}</b>
+              <small>{qa('qa.launchHint')}</small>
+            </span>
+          </button>
         )}
 
         <div class="search-wrap">
@@ -883,6 +912,10 @@ export function HomePage({ locked, toast }: Props) {
           </>
         )}
       </main>
+
+      {quickOpen && QuickAddSheet && (
+        <QuickAddSheet onClose={() => setQuickOpen(false)} toast={toast ?? notify} />
+      )}
 
       {chaseSheetOpen && shop && ChaseAllSheet && (
         <ChaseAllSheet

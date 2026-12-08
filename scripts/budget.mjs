@@ -10,7 +10,7 @@ const BUDGET_KB = {
   entryJs: 24, // app.js alone: re-sent on every deploy
   css: 18,
   firstVisit: 80, // HTML + startup JS + CSS + Setup screen chunk (what a new phone needs to start)
-  precache: 140, // everything the service worker downloads on install
+  precache: 147, // everything the service worker downloads on install (140 -> 147 for lazy Quick add: sheet + parser + strings ~7 kB gz, Dec 2026)
 };
 
 const dist = new URL('../dist/', import.meta.url).pathname;
