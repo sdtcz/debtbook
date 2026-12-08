@@ -20,7 +20,7 @@ describe('QA live fixes (Oct 28, Figma Bro)', () => {
     expect(css).toContain('.soft-list-meta .name>span:not(.nt){flex:none}');
   });
   it('P2: landing demo row text swaps with the amount (still frame reads Settled)', () => {
-    expect(landing).toMatch(/<small class="lp-sw">\s*<span class="f1">Owes for 4 days · 2 bags of rice<\/span>\s*<span class="f3">Settled · paid today<\/span>/);
+    expect(landing).toMatch(/<small class="lp-sw">\s*<span class="f1">\s*2 bags of rice\s*<i class="lp-pays">Pays on Fri<\/i>\s*<\/span>\s*<span class="f3">Settled · paid today<\/span>/);
     expect(lpCss).toContain('.lp-sw{display:grid}.lp-sw>span{grid-area:1/1}');
     expect(css).not.toContain('.lp-sw');
   });
