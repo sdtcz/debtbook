@@ -119,13 +119,13 @@ export function shouldShowDailyChasePrompt(opts: {
 }
 
 /** Best-effort Notification when daily prompt fires. Fail soft. */
-export function tryNotifyChaseOverdue(overdueCount: number): boolean {
+export function tryNotifyChaseOverdue(overdueCount: number, bodyOverride?: string | null): boolean {
   try {
     if (typeof Notification === 'undefined') return false;
     if (Notification.permission !== 'granted') return false;
-    if (overdueCount < 1) return false;
+    if (overdueCount < 1 && !bodyOverride) return false;
     const title = t('chase.notificationTitle');
-    const body = t('chase.notificationBody', { n: overdueCount });
+    const body = bodyOverride || t('chase.notificationBody', { n: overdueCount });
     const n = new Notification(title, { body, tag: 'debtbook-chase-daily' });
     void n;
     return true;

@@ -35,6 +35,7 @@ import {
   shouldShowDailyChasePrompt,
   tryNotifyChaseOverdue,
 } from '../lib/chaseReminders';
+import { chaseNoticeBody, chasePromptCount, countDueToday } from '../lib/chaseNotice';
 import { isPro } from '../lib/entitlement';
 import { trialStatus } from '../lib/trial';
 import { trialStakes, trialStakesKey, stakesParts } from '../lib/trialStakes';
@@ -249,10 +250,12 @@ export function HomePage({ locked, toast }: Props) {
       if (document.visibilityState === 'hidden') return;
       const prefs = resolveChasePrefs(shop);
       const count = rows.filter((r) => isOverdue(r.customer, r.balanceKobo)).length;
+      // English only: also nudge when someone is DUE TODAY (their "Will pay on" day). ha/yo unchanged.
+      const dueToday = countDueToday(rows);
       if (
         !shouldShowDailyChasePrompt({
           enabled: prefs.enabled,
-          overdueCount: count,
+          overdueCount: chasePromptCount(count, dueToday),
           locked,
         })
       ) {
@@ -260,7 +263,7 @@ export function HomePage({ locked, toast }: Props) {
       }
       markPromptedToday();
       setChasePrompt(true);
-      tryNotifyChaseOverdue(count);
+      tryNotifyChaseOverdue(count, chaseNoticeBody(count, dueToday));
     };
 
     maybePrompt();
