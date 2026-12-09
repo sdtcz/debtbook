@@ -169,14 +169,17 @@ export function LandingPage({ onUseAppHere }: Props) {
                     <span class="f1">$148</span>
                     <span class="f3">$123</span>
                   </b>
-                  <em>3 customers · oldest: Ama, 9 days</em>
+                  <em>3 customers · 1 due today</em>
                 </div>
                 <div class="lp-row">
                   <div class="lp-av">S</div>
                   <div class="lp-nm">
                     <b>Sam</b>
                     <small class="lp-sw">
-                      <span class="f1">Owes for 4 days · 2 bags of rice</span>
+                      <span class="f1">
+                        2 bags of rice
+                        <i class="lp-pays">Pays on Fri</i>
+                      </span>
                       <span class="f3">Settled · paid today</span>
                     </small>
                   </div>
@@ -212,8 +215,10 @@ export function LandingPage({ onUseAppHere }: Props) {
                 <div class="lp-row lp-mt12">
                   <div class="lp-av">A</div>
                   <div class="lp-nm">
-                    <b>Ama</b>
-                    <small>Owes for 9 days · paid $12 of $30</small>
+                    <b>
+                      Ama <i class="lp-due">Due today</i>
+                    </b>
+                    <small>Paid $12 of $30</small>
                   </div>
                   <div class="lp-amt">
                     <span>
@@ -225,7 +230,7 @@ export function LandingPage({ onUseAppHere }: Props) {
                   <div class="lp-av">T</div>
                   <div class="lp-nm">
                     <b>Tom</b>
-                    <small>Owes for 2 days</small>
+                    <small>Pays on Mon</small>
                   </div>
                   <div class="lp-amt">
                     <span>

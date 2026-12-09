@@ -27,7 +27,7 @@
 /* CSS-only demo: Record → Remind → Settled, 9 s loop */
 .lp-stage{position:relative;justify-self:center;width:340px}
 .lp-stage:before{content:"";position:absolute;inset:40px -40px -10px;border-radius:40px;background:var(--as);transform:rotate(-4deg);z-index:0}
-.lp-phone{position:relative;width:340px;height:600px;border-radius:46px;background:#0f2e2c;padding:11px;box-shadow:0 40px 70px -28px #134e4a8c}
+.lp-phone{position:relative;width:340px;height:664px;border-radius:46px;background:#0f2e2c;padding:11px;box-shadow:0 40px 70px -28px #134e4a8c}
 .lp-scr{height:100%;border-radius:36px;background:var(--bg);overflow:hidden;position:relative;padding:18px 14px}
 .lp-shop{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--ink);font-size:.95rem}.lp-shop img{border-radius:6px}
 .lp-tot{margin:14px 0;background:var(--ink);color:#fff;border-radius:18px;padding:14px 16px}
@@ -41,6 +41,8 @@
 .lp-amt{font-weight:800;color:var(--ink);text-align:right;position:relative;min-width:84px;height:2.7em}.lp-amt>span{position:absolute;right:0;top:0;white-space:nowrap}
 .lp-pill{display:block;font-style:normal;font-size:.68rem;font-weight:800;border-radius:999px;padding:1px 7px;margin-top:2px}
 .lp-pill.owe{background:var(--as);color:var(--ai)}.lp-pill.set{background:var(--okS);color:var(--ok)}
+.lp-pays{display:block;width:max-content;margin-top:4px;font-style:normal;font-size:.72rem;font-weight:800;letter-spacing:.02em;padding:3px 8px;border-radius:999px;line-height:1.2;background:#ccfbf1;color:var(--ink)}
+.lp-due{display:inline-block;margin-left:4px;font-style:normal;font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:2px 7px;border-radius:999px;background:var(--as);color:var(--ai);vertical-align:middle}
 .lp-cw{position:relative;min-height:150px}
 .lp-rec{position:absolute;left:0;right:0;top:14px;display:grid;gap:8px;animation:lp-a1 9s infinite}
 .lp-just{background:var(--okS);border:1px solid #86efac;border-radius:14px;padding:10px 12px;color:#14532d}
@@ -102,7 +104,7 @@
 .lp-l{white-space:normal}
 .lp-ctas{flex-direction:column;align-items:stretch}.lp-ctas .lp-btn{width:100%}.lp-ctas .lp-tl{display:none}
 .lp-proof{flex-wrap:nowrap;overflow-x:auto;margin:18px -24px 0;padding:0 24px}.lp-proof li{white-space:nowrap;font-size:.8rem}
-.lp-stage{width:100%}.lp-stage:before{inset:40px 0 -10px}.lp-phone{width:300px;height:540px;margin:0 auto}
+.lp-stage{width:100%}.lp-stage:before{inset:40px 0 -10px}.lp-phone{width:300px;height:712px;margin:0 auto}
 .lp-how,.lp-feat,.lp-faq,.lp-size{grid-template-columns:1fr}.lp-size{padding:28px 22px;border-radius:22px}
 .lp-qr{flex-direction:column;text-align:center}
 .lp-sec{padding:40px 0}
