@@ -29,6 +29,7 @@ import {
   searchCustomers,
 } from '../db/repo';
 import { rankTodaysChase, weeklyCollected, type WeeklyCollected } from '../lib/chase';
+import { dt, dueTodayStripTitle, dueTodaySummary, isDueTodayRow, sortDueTodayUp } from '../lib/homeDueToday';
 import { useLocale } from '../hooks/useLocale';
 import type { MessageKey } from '../i18n';
 import {
@@ -58,7 +59,7 @@ interface Props {
   toast?: (msg: string, opts?: { ms?: number; action?: ToastAction }) => void;
 }
 
-type FilterChip = 'all' | 'overdue' | 'owes';
+type FilterChip = 'all' | 'dueToday' | 'overdue' | 'owes';
 
 const PRO_HINT_KEY = 'debtbook:pro-hint-dismissed'; // KEEP: avoid re-showing dismissed Pro hint
 
@@ -212,7 +213,13 @@ export function HomePage({ locked, toast }: Props) {
   const digest = useMemo(() => getOverdueDigest(rows), [rows]);
   const todays = useMemo(() => rankTodaysChase(rows), [rows]);
 
+  const dueToday = useMemo(() => dueTodaySummary(rows), [rows]);
+  const dueTodayCount = dueToday.count;
+
   const filteredByChip = useMemo(() => {
+    if (filter === 'dueToday') {
+      return rows.filter((r) => isDueTodayRow(r));
+    }
     if (filter === 'overdue') {
       return rows.filter((r) => isOverdue(r.customer, r.balanceKobo));
     }
@@ -222,7 +229,8 @@ export function HomePage({ locked, toast }: Props) {
     return rows;
   }, [rows, filter]);
 
-  const filtered = searchCustomers(filteredByChip, query);
+  // Due-today rows sit right after any overdue ones (stable; unchanged when nobody is due today).
+  const filtered = sortDueTodayUp(searchCustomers(filteredByChip, query));
   const pro = isPro(shop);
   const trial = trialStatus(shop);
   const stakes = locked ? null : trialStakes(trial, total, owesCount);
@@ -369,6 +377,7 @@ export function HomePage({ locked, toast }: Props) {
 
   const filterTitle = (() => {
     const n = filtered.length ? ` (${filtered.length})` : '';
+    if (filter === 'dueToday') return `${dt('chip')}${n}`;
     if (filter === 'overdue') return `${t('home.sectionOverdue')}${n}`;
     if (filter === 'owes') return `${t('home.sectionOwes')}${n}`;
     return `${t('home.sectionCustomers')}${n}${filtered.length > 1 ? ` · ${t('home.oldestFirst')}` : ''}`;
@@ -395,7 +404,7 @@ export function HomePage({ locked, toast }: Props) {
   })();
 
   return (
-    <div class="app-shell">
+    <div class={`app-shell${!locked && dueTodayCount > 0 ? ' home-has-due-today' : ''}`}>
       <header class="topbar">
         <div style={{ flex: 1 }}>
           <h1>
@@ -454,6 +463,17 @@ export function HomePage({ locked, toast }: Props) {
               )}
             </div>
           </div>
+          {!locked && dueToday.showStrip && (
+            <div class="today-strip" role="status">
+              <span class="today-strip-cal" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg>
+              </span>
+              <span>
+                <b>{dueTodayStripTitle(dueTodayCount, formatMoney(dueToday.totalKobo))}</b>
+                <small>{dt('stripSub')}</small>
+              </span>
+            </div>
+          )}
         </section>
 
         {weekDue && WeekCard && <WeekCard onHide={() => setWeekCard(null)} toast={notify} />}
@@ -570,6 +590,16 @@ export function HomePage({ locked, toast }: Props) {
             >
               {t('home.filterAll')}
             </button>
+            {dueTodayCount > 0 && (
+              <button
+                type="button"
+                class={`chip chip-due${filter === 'dueToday' ? ' on' : ''}`}
+                aria-pressed={filter === 'dueToday'}
+                onClick={() => setFilter('dueToday')}
+              >
+                {dt('chip')} ({dueTodayCount})
+              </button>
+            )}
             <button
               type="button"
               class={filter === 'overdue' ? 'chip on' : 'chip'}
@@ -603,7 +633,7 @@ export function HomePage({ locked, toast }: Props) {
           </div>
         )}
 
-        <div class="section-title">{filterTitle}</div>
+        {(locked || dueTodayCount === 0 || filter !== 'all') && <div class="section-title">{filterTitle}</div>}
 
         {loadFailed && !hasCustomers ? (
           <LoadError onRetry={load} />
@@ -697,7 +727,7 @@ export function HomePage({ locked, toast }: Props) {
                           <span class="limit-badge near">{t('home.nearLimit')}</span>
                         )}
                       </div>
-                      <div class={`hint soft-list-hint${age.overdue ? ' row-od' : ''}`}>{age.text}</div>
+                      <div class={`hint soft-list-hint${age.overdue ? ' row-od' : ''}`}>{isDueToday ? age.text.replace(` · ${t('home.dueToday')}`, '') : age.text}</div>
                       {part && (
                         <>
                           <div class="hint soft-list-hint">
@@ -721,10 +751,13 @@ export function HomePage({ locked, toast }: Props) {
                       class={`row-wa${reminded ? ' done' : ''}`}
                       onClick={() => chaseOne(row)}
                     >
-                      {reminded ? `✓ ${t('home.remindSentToday')}` : t('home.remindRow', { name: shortName(row.customer.name) })}
+                      {!reminded && (
+                        <svg class="row-wa-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"/></svg>
+                      )}
+                      {reminded ? `✓ ${t('home.remindSentToday')}` : t('home.remindRow', { name: shortName(row.customer.name) }).replace('💬 ', '')}
                     </button>
                   )}
-                  {!locked && (
+                  {!locked && !isDueToday && (
                     <div class="quick-actions soft-list-qa">
                       <button
                         type="button"
