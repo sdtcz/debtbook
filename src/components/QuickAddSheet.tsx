@@ -14,6 +14,7 @@ import {
 } from '../db/repo';
 import { notifyChanged } from './StatusBadge';
 import { fromLocalDateInput, toLocalDateInput } from '../lib/localDate';
+import { formatDueWeekday, formatDueWeekdayDate } from '../lib/dueDateFormat';
 import { currencySymbol, formatMoney, parseAmount } from '../lib/money';
 import { matchCustomers, parseQuickAdd, type QaCustomer, type TokenKind } from '../lib/quickAdd';
 import type { Customer } from '../lib/types';
@@ -29,9 +30,9 @@ const dayStart = (offset: number): number => {
   d.setHours(0, 0, 0, 0);
   return d.getTime();
 };
-const wk = (t: number): string => new Date(t).toLocaleDateString(undefined, { weekday: 'short' });
-const dayLong = (t: number): string =>
-  `${new Date(t).toLocaleDateString(undefined, { weekday: 'short' })}, ${new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`;
+// App language aware: Hausa / Yoruba use the CLDR tables (lib/dueDateFormat), English the phone locale.
+const wk = (t: number): string => formatDueWeekday(t);
+const dayLong = (t: number): string => formatDueWeekdayDate(t);
 const groupDigits = (kobo: number): string =>
   (kobo / 100).toLocaleString('en-US', { maximumFractionDigits: 2, useGrouping: true });
 

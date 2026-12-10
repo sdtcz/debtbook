@@ -7,6 +7,9 @@ import { dueState } from '../db/repo';
  *
  * English only for now. Hausa and Yoruba keep the existing overdue-only body and only fire when
  * someone is overdue, until a native speaker writes the due-today lines.
+ * Dec 9 2026: re-checked for the ha/yo due-date work. The repo still has no ha/yo text for this
+ * notification (only the customer-facing remind.dueToday and the home.dueToday badge), so it stays
+ * English only.
  * TODO(native-review ha): due-today notification wording.
  * TODO(native-review yo): due-today notification wording.
  */
