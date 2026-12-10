@@ -1,3 +1,4 @@
+import type { DueDateNames } from '../../lib/dueDateRegistry';
 import type { MessageKey } from './en';
 
 /** Yoruba — everyday shopkeeper wording */
@@ -989,3 +990,46 @@ export const yo: Record<MessageKey, string> = {
   'locale.name.ha': 'Hausa',
   'locale.name.yo': 'Yorùbá',
 };
+
+/**
+ * Weekday and month names for due dates ("Will pay on" / "Pays on …") in Hausa and Yoruba.
+ *
+ * Static tables on purpose: cheap Android browsers may ship without ha/yo Intl data, so we never
+ * ask Intl for these. English keeps the phone's own locale (unchanged).
+ *
+ * Sources (checked Dec 9 2026):
+ * - Unicode CLDR 49, cldr-dates-full/main/{ha,yo}/ca-gregorian.json
+ *   https://github.com/unicode-org/cldr-json/tree/main/cldr-json/cldr-dates-full/main
+ *   days/months format wide + abbreviated; availableFormats MMMEd, MMMd.
+ * - Node 24 full ICU (ICU 78.3, CLDR 48) Intl.DateTimeFormat output: identical strings and order.
+ * - Cross-check, Hausa: UW–Madison LCTL "Days of the week & months of the year" and Peace Corps
+ *   Niger "An Introduction to the Hausa Language": Lahadi … Asabar, Janairu … Disamba (they spell
+ *   February "Fabarairu", April "Afrilu"; CLDR has Faburairu, Afirilu, kept here).
+ * - Cross-check, Yoruba: UW–Madison LCTL "Reviewing Days and Months in Yoruba", Toobi, Preply:
+ *   Ọjọ́ Àìkú … Ọjọ́ Àbámẹ́ta; Oṣù Ṣẹ́rẹ́ … Oṣù Ọ̀pẹ̀. Tone marks vary between sites (e.g. Thursday
+ *   Ọjọ́bọ̀ vs CLDR Ọjọ́bọ); CLDR spelling is used.
+ *
+ * Weekdays: Hausa uses CLDR abbreviated (Lah, Lit … like "Fri"); Yoruba uses CLDR wide, because its
+ * abbreviated forms drop "Ọjọ́" for most days (Ẹtì instead of Ọjọ́ Ẹtì).
+ * Order follows CLDR MMMEd / MMMd: ha "Jum, Dis 11"; yo "11 Oṣù Ọ̀pẹ̀, Ọjọ́ Ẹtì".
+ */
+export const dueDateNames: DueDateNames = {
+  weekdays: ['Ọjọ́ Àìkú', 'Ọjọ́ Ajé', 'Ọjọ́ Ìsẹ́gun', 'Ọjọ́rú', 'Ọjọ́bọ', 'Ọjọ́ Ẹtì', 'Ọjọ́ Àbámẹ́ta'],
+  months: [
+    'Oṣù Ṣẹ́rẹ́',
+    'Oṣù Èrèlè',
+    'Oṣù Ẹrẹ̀nà',
+    'Oṣù Ìgbé',
+    'Oṣù Ẹ̀bibi',
+    'Oṣù Òkúdu',
+    'Oṣù Agẹmọ',
+    'Oṣù Ògún',
+    'Oṣù Owewe',
+    'Oṣù Ọ̀wàrà',
+    'Oṣù Bélú',
+    'Oṣù Ọ̀pẹ̀',
+  ],
+  weekdayMonthDay: 'd MMM, E',
+  monthDay: 'd MMM',
+};
+

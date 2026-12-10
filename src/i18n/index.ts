@@ -1,4 +1,5 @@
 import { en, type MessageKey } from './locales/en';
+import { registerDueDateNames } from '../lib/dueDateRegistry';
 
 export type Locale = 'en' | 'ha' | 'yo';
 export type { MessageKey };
@@ -11,8 +12,16 @@ type Catalog = Record<MessageKey, string>;
 // only when chosen (the service worker precaches them, so they work offline).
 const catalogs: Partial<Record<Locale, Catalog>> = { en: en as Catalog };
 const loaders: Record<Exclude<Locale, 'en'>, () => Promise<Catalog>> = {
-  ha: () => import('./locales/ha').then((m) => m.ha),
-  yo: () => import('./locales/yo').then((m) => m.yo),
+  ha: () =>
+    import('./locales/ha').then((m) => {
+      registerDueDateNames('ha', m.dueDateNames);
+      return m.ha;
+    }),
+  yo: () =>
+    import('./locales/yo').then((m) => {
+      registerDueDateNames('yo', m.dueDateNames);
+      return m.yo;
+    }),
 };
 const loading = new Map<Locale, Promise<void>>();
 

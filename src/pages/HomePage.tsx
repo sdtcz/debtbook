@@ -49,6 +49,7 @@ import { href, navigate } from '../lib/router';
 import { remindCustomer, shareMorningDigest } from '../lib/sms';
 import type { ToastAction } from '../hooks/useToast';
 import { deviceLocale } from '../lib/dates';
+import { formatDueMonthDay } from '../lib/dueDateFormat';
 import { weekCardDue } from '../lib/weekPrefs';
 import type { WeekCard as WeekCardType } from '../components/WeekCard';
 
@@ -118,7 +119,7 @@ export function rowAgeLine(
   if (until != null) {
     text += ` · ${until === 0 ? t('home.dueToday') : until === 1 ? t('home.dueInDay') : t('home.dueInDays', { n: until })}`;
   } else if (state === 'upcoming' && row.customer.dueAt) {
-    text += ` · ${t('home.willPay', { date: fmtShortDate(row.customer.dueAt) })}`;
+    text += ` · ${t('home.willPay', { date: formatDueMonthDay(row.customer.dueAt, deviceLocale()) })}`;
   }
   return { text, overdue: false, dueState: state };
 }

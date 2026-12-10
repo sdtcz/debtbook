@@ -28,11 +28,8 @@ import {
 } from '../lib/growth';
 import type { ToastAction } from '../hooks/useToast';
 import { fromLocalDateInput, toLocalDateInput } from '../lib/localDate';
+import { formatDueWeekdayDate } from '../lib/dueDateFormat';
 
-const fmtDayName = (d: Date): string =>
-  d.toLocaleDateString(undefined, { weekday: 'short' });
-const fmtDateOnly = (d: Date): string =>
-  d.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
 
 interface Props {
   customerId: string;
@@ -386,7 +383,7 @@ export function EntryFormPage({ customerId, initialType, toast }: Props) {
               )}
               {dueAt && (
                 <p class="due-preview">
-                  📅 {t('home.chipPaysOn', { day: `${fmtDayName(new Date(dueAt))}, ${fmtDateOnly(new Date(dueAt))}` })}
+                  📅 {t('home.chipPaysOn', { day: formatDueWeekdayDate(dueAt) })}
                 </p>
               )}
             </fieldset>
