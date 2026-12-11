@@ -1,4 +1,5 @@
 import type { CustomerBalance, Entry } from './types';
+import { daysOverdue as repoDaysOverdue } from '../db/repo';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -18,9 +19,12 @@ export function rankTodaysChase(rows: CustomerBalance[], now = Date.now(), limit
   const items: ChaseItem[] = [];
   for (const row of rows) {
     const due = row.customer.dueAt;
-    if (row.customer.deletedAt || !due || due >= now || row.balanceKobo <= 0) continue;
-    const daysOverdue = Math.max(1, Math.floor((now - due) / DAY_MS));
-    items.push({ row, daysOverdue, score: row.balanceKobo * daysOverdue });
+    // Calendar-day rule, same as repo.isOverdue: a customer whose "Will pay on" day is
+    // today is DUE TODAY, not overdue (dueAt is local midnight, so `due < now` was true all day).
+    if (row.customer.deletedAt || !due || row.balanceKobo <= 0) continue;
+    const daysLate = repoDaysOverdue(row.customer, row.balanceKobo, now);
+    if (daysLate == null) continue;
+    items.push({ row, daysOverdue: daysLate, score: row.balanceKobo * daysLate });
   }
   items.sort(
     (a, b) =>

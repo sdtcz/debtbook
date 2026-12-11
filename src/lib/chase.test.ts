@@ -67,3 +67,31 @@ describe('weekly collected', () => {
     });
   });
 });
+
+describe("Today's to chase uses the calendar-day overdue rule", () => {
+  const midnightToday = new Date(2026, 9, 22, 0, 0).getTime();
+  const withDue = (id: string, dueAt: number): CustomerBalance =>
+    ({
+      customer: { id, name: id, createdAt: 0, updatedAt: 0, dueAt },
+      balanceKobo: 5000 * 100,
+      creditTotalKobo: 5000 * 100,
+      paymentTotalKobo: 0,
+      entryCount: 1,
+    }) as CustomerBalance;
+
+  it('leaves out customers who are due today (stored as local midnight)', () => {
+    const list = rankTodaysChase([withDue('due-today', midnightToday)], now);
+    expect(list).toEqual([]);
+  });
+
+  it('leaves out a due-today customer even late in the evening', () => {
+    const evening = new Date(2026, 9, 22, 23, 30).getTime();
+    expect(rankTodaysChase([withDue('due-today', midnightToday)], evening)).toEqual([]);
+  });
+
+  it('counts a customer due yesterday as 1 day late, by calendar day', () => {
+    const yesterday = new Date(2026, 9, 21, 0, 0).getTime();
+    const list = rankTodaysChase([withDue('late', yesterday)], now);
+    expect(list.map((i) => [i.row.customer.id, i.daysOverdue])).toEqual([['late', 1]]);
+  });
+});
