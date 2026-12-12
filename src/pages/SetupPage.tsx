@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { isRegionNigeria } from '../i18n';
 import { formatMoneyWhole, setCurrency, currencySymbol } from '../lib/money';
 import { defaultCurrency } from '../lib/currency';
+import { getCountry } from '../lib/region';
 import { CurrencyOptions } from '../components/CurrencyOptions';
 import { BrandLockup, brandTagline } from '../components/BrandLockup';
 import { saveShop, setShopLocale } from '../db/repo';
@@ -49,9 +50,9 @@ export function SetupPage({ onDone, fresh = false }: Props) {
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // NGN in Nigeria, else from the device locale; follows the region answer until the user picks.
+  // NGN in Nigeria, else the country from /api/geo, else the device locale; follows the region answer until the user picks.
   const [picked, setPicked] = useState<string | null>(null);
-  const currency = picked || defaultCurrency(isRegionNigeria());
+  const currency = picked || defaultCurrency(isRegionNigeria(), undefined, getCountry());
   useEffect(() => setCurrency(currency), [currency]);
 
   const ng = isRegionNigeria();

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { CURRENCIES, currencySymbol, formatMoney, formatMoneyWhole, info, parseAmount, quickAmounts, setCurrency } from './money';
 import { currencyForCountry, currencyGroups, currencyLabel, defaultCurrency } from './currency';
-import { DIAL_CODES, dialCode, looksTooShort, minNational, normalizeWhatsAppDigits, shopCountry } from './phone';
+import { DIAL_CODES, NO_TRUNK_LOCAL, dialCode, looksTooShort, minNational, needsCountryCode, normalizeWhatsAppDigits, shopCountry } from './phone';
 
 afterEach(() => setCurrency('NGN'));
 
@@ -95,6 +95,21 @@ describe('dial codes', () => {
     expect(normalizeWhatsAppDigits('081 123 4567', dialCode('NA'))).toBe('264811234567');
     expect(normalizeWhatsAppDigits('07 123 456', dialCode('ER'))).toBe('2917123456');
     expect(normalizeWhatsAppDigits('076 123 456', dialCode('SL'))).toBe('23276123456');
+  });
+
+  it('The Gambia is the one no-trunk-0 country that takes local numbers: 220 + 7 or 9 digits', () => {
+    expect(DIAL_CODES.GM).toBeUndefined(); // a leading 0 must never be stripped there
+    expect(NO_TRUNK_LOCAL.GM).toEqual({ dial: '220', lengths: [7, 9] });
+    expect(Object.keys(NO_TRUNK_LOCAL)).toEqual(['GM']);
+    expect(currencyForCountry('GM')).toBe('GMD');
+    expect(shopCountry('GMD', null)).toBe('GM');
+    expect(dialCode('GM')).toBeNull();
+    const gm = NO_TRUNK_LOCAL.GM;
+    expect(normalizeWhatsAppDigits('301 2345', null, gm)).toBe('2203012345');
+    expect(normalizeWhatsAppDigits('3012 3456 7', null, gm)).toBe('220301234567');
+    expect(normalizeWhatsAppDigits('301 2345', null, null)).toBeNull();
+    expect(normalizeWhatsAppDigits('0301 2345', null, gm)).toBeNull();
+    expect(needsCountryCode('0301 2345', null)).toBe(true);
   });
 
   it("Côte d'Ivoire / Cameroon: a leading 0 is never stripped (+ needed)", () => {

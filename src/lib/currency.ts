@@ -15,9 +15,14 @@ export function currencyForCountry(country: string | null | undefined): string |
   return CURRENCIES.find((x) => x[1] === c)?.[0] || SHARED[c] || null;
 }
 
-/** Default for a new shop: NGN in Nigeria, otherwise from the device locale (e.g. en-GH → GHS), else USD. */
-export function defaultCurrency(nigeria: boolean, languages: readonly string[] = deviceLanguages()): string {
+/**
+ * Default for a new shop: NGN in Nigeria, then the country /api/geo gave (Ghana → GHS, even on an
+ * en-US phone), then the device locale (e.g. en-GH → GHS), else USD.
+ */
+export function defaultCurrency(nigeria: boolean, languages: readonly string[] = deviceLanguages(), country: string | null = null): string {
   if (nigeria) return 'NGN';
+  const home = currencyForCountry(country);
+  if (home) return home;
   for (const l of languages) {
     const m = /[-_]([A-Za-z]{2})$/.exec(l || '');
     const cur = m && currencyForCountry(m[1]);
