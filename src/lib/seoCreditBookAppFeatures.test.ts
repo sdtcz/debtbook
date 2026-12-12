@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import cb from '../../public/credit-book-app.html?raw';
 import cbNg from '../../public/ng/credit-book-app.html?raw';
+import gh from '../../public/gh/credit-book-app.html?raw';
+import sl from '../../public/sl/credit-book-app.html?raw';
+import lr from '../../public/lr/credit-book-app.html?raw';
+import gm from '../../public/gm/credit-book-app.html?raw';
 import sitemap from '../../public/sitemap.xml?raw';
 import { en } from '../i18n/locales/en';
 import { QA_EN } from '../i18n/quickAddStrings';
@@ -18,6 +22,10 @@ function section(html: string, id: string): string {
 describe.each([
   ['/credit-book-app', cb, 'https://bashibook.app/credit-book-app'],
   ['/ng/credit-book-app', cbNg, 'https://bashibook.app/ng/credit-book-app'],
+  ['/gh/credit-book-app', gh, 'https://bashibook.app/gh/credit-book-app'],
+  ['/sl/credit-book-app', sl, 'https://bashibook.app/sl/credit-book-app'],
+  ['/lr/credit-book-app', lr, 'https://bashibook.app/lr/credit-book-app'],
+  ['/gm/credit-book-app', gm, 'https://bashibook.app/gm/credit-book-app'],
 ])('%s: Quick add and pay day', (_name, html, loc) => {
   const eng = section(html, 'en');
   it('names Quick add with the in-app example line', () => {

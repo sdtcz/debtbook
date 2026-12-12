@@ -6,6 +6,10 @@ import help from '../../public/help.html?raw';
 import kippa from '../../public/kippa-alternative.html?raw';
 import ngCba from '../../public/ng/credit-book-app.html?raw';
 import ngKippa from '../../public/ng/kippa-alternative.html?raw';
+import gh from '../../public/gh/credit-book-app.html?raw';
+import sl from '../../public/sl/credit-book-app.html?raw';
+import lr from '../../public/lr/credit-book-app.html?raw';
+import gm from '../../public/gm/credit-book-app.html?raw';
 
 const pages: [string, string, string][] = [
   ['credit-book-app', cba, 'Credit book app'],
@@ -15,6 +19,10 @@ const pages: [string, string, string][] = [
   ['kippa-alternative', kippa, 'Kippa alternative'],
   ['ng/credit-book-app', ngCba, 'Credit book app for Nigerian shops'],
   ['ng/kippa-alternative', ngKippa, 'Kippa alternative'],
+  ['gh/credit-book-app', gh, 'Credit book app for shops in Ghana'],
+  ['sl/credit-book-app', sl, 'Credit book app for shops in Sierra Leone'],
+  ['lr/credit-book-app', lr, 'Credit book app for shops in Liberia'],
+  ['gm/credit-book-app', gm, 'Credit book app for shops in The Gambia'],
 ];
 
 describe('guide pages BreadcrumbList structured data', () => {

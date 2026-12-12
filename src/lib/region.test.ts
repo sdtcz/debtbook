@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import geoHandler, { countryFromHeaders } from '../../api/geo';
-import { isRegionNigeria, loadLocale, setRegionNigeria, t } from '../i18n';
+import { isRegionNigeria, loadLocale, setRegionNigeria, subscribeLocale, t } from '../i18n';
+import { defaultCurrency } from './currency';
 import { en } from '../i18n/locales/en';
 import { deviceSaysNigeria, getCountry, refreshRegion } from './region';
 
@@ -40,6 +41,19 @@ describe('region detection', () => {
     expect(await refreshRegion(geo('GH'), 1000)).toBe('GH');
     expect(getCountry()).toBe('GH');
     expect(isRegionNigeria()).toBe(false);
+  });
+
+  it('wakes screens when the country changes, so Setup can pick the local currency', async () => {
+    let woke = 0;
+    const off = subscribeLocale(() => woke++);
+    await refreshRegion(geo('LR'), 1000); // differs from the country an earlier test left behind
+    expect(woke).toBeGreaterThan(0);
+    expect(defaultCurrency(isRegionNigeria(), ['en-US'], getCountry())).toBe('LRD');
+    const before = woke;
+    store.clear();
+    await refreshRegion(geo('LR'), 5000); // same country again: nothing to redraw
+    expect(woke).toBe(before);
+    off();
   });
 
   it('ignores junk answers and refreshes a stale cache', async () => {

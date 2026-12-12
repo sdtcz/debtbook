@@ -109,6 +109,14 @@ export function setRegionNigeria(on: boolean): void {
   notify();
 }
 
+/** The geo answer changed (Ghana arrives after first paint): wake screens that pick a default from it. */
+let regionCountry: string | null = null;
+export function setRegionCountry(c: string | null): void {
+  if (c === regionCountry) return;
+  regionCountry = c;
+  notify();
+}
+
 export function isRegionNigeria(): boolean {
   return regionNigeria;
 }

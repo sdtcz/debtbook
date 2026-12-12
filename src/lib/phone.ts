@@ -25,6 +25,16 @@ export const DIAL_CODES: Readonly<Record<string, string>> = {
   GB: '44', IE: '353', IN: '91', PK: '92', BD: '880', PH: '63',
 };
 
+/**
+ * Countries whose local numbers have NO trunk 0, so a number typed without + is just the national
+ * digits and only the calling code is missing. The Gambia: mobiles are 7 digits (libphonenumber
+ * PhoneNumberMetadata.xml GM <mobile> possibleLengths national="7,9", no nationalPrefix; fetched
+ * 11 Dec 2026). Kept apart from DIAL_CODES on purpose: a leading 0 there must NOT be stripped.
+ */
+export const NO_TRUNK_LOCAL: Readonly<Record<string, { dial: string; lengths: readonly number[] }>> = {
+  GM: { dial: '220', lengths: [7, 9] },
+};
+
 /** Currencies used in many countries (or our fallback): they don't tell us where the shop is. */
 const NOT_ONE_COUNTRY = new Set(['USD', 'EUR', 'XOF', 'XAF']);
 
@@ -58,11 +68,17 @@ export function dialCode(country: string | null = shopCountry()): string | null 
  * country's calling code (0803… → 234803… in Nigeria, 024… → 23324… in Ghana). With an
  * unknown country a leading-0 number is left alone (null → WhatsApp opens without a number).
  */
-export function normalizeWhatsAppDigits(phone: string, dial: string | null = dialCode()): string | null {
+export function normalizeWhatsAppDigits(
+  phone: string,
+  dial: string | null = dialCode(),
+  local: { dial: string; lengths: readonly number[] } | null = NO_TRUNK_LOCAL[shopCountry() || ''] || null,
+): string | null {
   const raw = phone.trim();
   let digits = raw.replace(/\D/g, '');
   if (!digits) return null;
   if (raw.startsWith('+')) return digits.length >= 8 ? digits : null;
+  // The Gambia: 7- or 9-digit numbers without a leading 0 only lack the calling code.
+  if (local && !digits.startsWith('0') && local.lengths.includes(digits.length)) return local.dial + digits;
   if (digits.startsWith('00')) digits = digits.slice(2);
   else if (digits.startsWith('0')) {
     if (!dial || digits.length - 1 < minNational(dial)) return null;

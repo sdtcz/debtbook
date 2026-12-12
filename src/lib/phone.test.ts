@@ -73,6 +73,45 @@ describe('WhatsApp numbers', () => {
   });
 });
 
+describe('The Gambia (+220, no trunk 0)', () => {
+  it('7- or 9-digit numbers without a leading 0 get 220, so no + is needed', () => {
+    setCurrency('GMD');
+    expect(shopCountry()).toBe('GM');
+    expect(buildWhatsAppUri('301 2345', 'hi')).toBe('https://wa.me/2203012345?text=hi');
+    expect(buildWhatsAppUri('7012345', 'hi')).toBe('https://wa.me/2207012345?text=hi');
+    expect(buildWhatsAppUri('301234567', 'hi')).toBe('https://wa.me/220301234567?text=hi');
+    expect(normalizeWhatsAppDigits('301 2345', null, { dial: '220', lengths: [7, 9] })).toBe('2203012345');
+  });
+
+  it('+ and 00 numbers and numbers already carrying 220 are used as typed', () => {
+    setCurrency('GMD');
+    expect(normalizeWhatsAppDigits('+220 301 2345')).toBe('2203012345');
+    expect(normalizeWhatsAppDigits('00220 301 2345')).toBe('2203012345');
+    expect(normalizeWhatsAppDigits('220 301 2345')).toBe('2203012345');
+    expect(normalizeWhatsAppDigits('+233 24 412 3456')).toBe('233244123456'); // a customer abroad
+  });
+
+  it('a leading 0 is never stripped in the Gambia (still asks for +), and odd lengths are left alone', () => {
+    setCurrency('GMD');
+    expect(needsCountryCode('0301 2345')).toBe(true);
+    expect(normalizeWhatsAppDigits('0301 2345')).toBeNull();
+    expect(normalizeWhatsAppDigits('301 234')).toBeNull(); // 6 digits
+    expect(normalizeWhatsAppDigits('30123456')).toBeNull(); // 8 digits
+  });
+
+  it('every other country keeps the old behaviour for the same digits', () => {
+    for (const cur of ['NGN', 'GHS', 'SLE', 'LRD', 'KES']) {
+      setCurrency(cur);
+      expect(normalizeWhatsAppDigits('3012345'), cur).toBeNull();
+      expect(buildWhatsAppUri('3012345', 'hi'), cur).toBeNull();
+    }
+    setCurrency('USD'); // no region: nothing guessed
+    expect(normalizeWhatsAppDigits('3012345')).toBeNull();
+    store.set('bashibook-region', JSON.stringify({ c: 'GM', at: Date.now() })); // USD shop, geo says Gambia
+    expect(normalizeWhatsAppDigits('3012345')).toBe('2203012345');
+  });
+});
+
 describe('region-aware placeholders', () => {
   it('Nigeria keeps Opay/GTBank and 080 examples; others are neutral in en/ha/yo', () => {
     for (const L of [en, ha, yo] as Record<string, string>[]) {

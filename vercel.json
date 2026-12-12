@@ -52,6 +52,22 @@
       "destination": "/ng/credit-book-app.html"
     },
     {
+      "source": "/gh/credit-book-app",
+      "destination": "/gh/credit-book-app.html"
+    },
+    {
+      "source": "/sl/credit-book-app",
+      "destination": "/sl/credit-book-app.html"
+    },
+    {
+      "source": "/lr/credit-book-app",
+      "destination": "/lr/credit-book-app.html"
+    },
+    {
+      "source": "/gm/credit-book-app",
+      "destination": "/gm/credit-book-app.html"
+    },
+    {
       "source": "/help",
       "destination": "/help.html"
     },
@@ -176,6 +192,42 @@
     },
     {
       "source": "/ng/credit-book-app",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/gh/credit-book-app",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/sl/credit-book-app",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/lr/credit-book-app",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/gm/credit-book-app",
       "headers": [
         {
           "key": "Cache-Control",

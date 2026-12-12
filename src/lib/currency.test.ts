@@ -29,6 +29,42 @@ describe('shop currency', () => {
     expect(isSupportedCurrency('KES')).toBe(true);
   });
 
+  it('the country from /api/geo picks the default currency before the device language tag', () => {
+    // Wave 1: a Ghanaian shop on an en-US phone starts on cedi, not dollars.
+    expect(defaultCurrency(false, ['en-US'], 'GH')).toBe('GHS');
+    expect(defaultCurrency(false, ['en'], 'SL')).toBe('SLE');
+    expect(defaultCurrency(false, ['en-US'], 'LR')).toBe('LRD');
+    expect(defaultCurrency(false, ['en-US'], 'GM')).toBe('GMD');
+    expect(defaultCurrency(false, ['en-US'], 'gh')).toBe('GHS');
+    expect(defaultCurrency(false, ['fr-FR'], 'CI')).toBe('XOF'); // shared currency
+    // geo wins over a different language tag
+    expect(defaultCurrency(false, ['en-GH'], 'KE')).toBe('KES');
+    // Nigeria is unchanged: the region flag still gives naira
+    expect(defaultCurrency(true, ['en-US'], 'GH')).toBe('NGN');
+    expect(defaultCurrency(true, ['en-US'], 'NG')).toBe('NGN');
+    expect(defaultCurrency(false, ['en-US'], 'NG')).toBe('NGN');
+    // unknown / missing country falls back to the language tag, then USD
+    expect(defaultCurrency(false, ['en-GH'], 'ZZ')).toBe('GHS');
+    expect(defaultCurrency(false, ['en-GH'], null)).toBe('GHS');
+    expect(defaultCurrency(false, ['en-US'], null)).toBe('USD');
+    expect(defaultCurrency(false, [], undefined)).toBe('USD');
+  });
+
+  it('the four Wave 1 countries each map to one currency the app can show', () => {
+    for (const [country, cur] of [['GH', 'GHS'], ['SL', 'SLE'], ['LR', 'LRD'], ['GM', 'GMD']] as const) {
+      expect(currencyForCountry(country)).toBe(cur);
+      expect(isSupportedCurrency(cur)).toBe(true);
+    }
+    setCurrency('GMD');
+    expect(currencySymbol()).toBe('D');
+    setCurrency('SLE');
+    expect(currencySymbol()).toBe('Le');
+    setCurrency('LRD');
+    expect(currencySymbol()).toBe('L$');
+    setCurrency('GHS');
+    expect(currencySymbol()).toBe('GH₵');
+  });
+
   it('formats with the local symbol and the currency’s own decimals', () => {
     setCurrency('GHS');
     expect(formatMoney(1250)).toMatch(/^GH₵\s?12\.50$/);

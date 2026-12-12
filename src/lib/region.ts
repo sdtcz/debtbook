@@ -5,7 +5,7 @@
  * Order: cached /api/geo answer (country from the hosting edge, works offline once cached)
  * → device hints (Africa/Lagos time zone, an en-NG / *-NG locale) → neutral (null).
  */
-import { setRegionNigeria } from '../i18n';
+import { setRegionCountry, setRegionNigeria } from '../i18n';
 
 const KEY = 'bashibook-region'; // { c: "NG" | null, at: ms }
 const MAX_AGE = 7 * 24 * 60 * 60 * 1000;
@@ -53,6 +53,7 @@ export function isNigeria(): boolean {
 /** Apply the current region to the i18n {{shops}} placeholder. */
 export function applyRegion(): void {
   setRegionNigeria(isNigeria());
+  setRegionCountry(getCountry());
 }
 
 /**
