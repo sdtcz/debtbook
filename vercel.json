@@ -28,6 +28,11 @@
       "source": "/privacy",
       "destination": "/?app=1#/privacy",
       "permanent": false
+    },
+    {
+      "source": "/:cc(ng|gh|sl|lr|gm)",
+      "destination": "/:cc/credit-book-app",
+      "permanent": false
     }
   ],
   "rewrites": [
