@@ -25,7 +25,7 @@ describe('/whatsapp-payment-reminder static page', () => {
     const blocks = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
     expect(blocks.map((b) => b['@type']).sort()).toEqual(['BreadcrumbList', 'FAQPage', 'SoftwareApplication']);
     const faq = blocks.find((b) => b['@type'] === 'FAQPage');
-    expect(faq.mainEntity.length).toBe(5);
+    expect(faq.mainEntity.length).toBe(6);
     for (const q of faq.mainEntity) expect(html).toContain(`<h3>${q.name}</h3>`);
   });
 

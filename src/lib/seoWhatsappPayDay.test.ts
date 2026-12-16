@@ -48,6 +48,6 @@ describe('/whatsapp-payment-reminder: pay-day template', () => {
       const sec = html.split(`<section id="${lang}"`)[1].split('</section>')[0];
       expect(sec).not.toMatch(/due today|Will pay on|DUE TODAY/);
     }
-    expect(sitemap).toMatch(/whatsapp-payment-reminder<\/loc><lastmod>2026-12-03<\/lastmod>/);
+    expect(sitemap).toMatch(/whatsapp-payment-reminder<\/loc><lastmod>2026-12-16<\/lastmod>/);
   });
 });
