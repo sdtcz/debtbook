@@ -33,6 +33,51 @@
       "source": "/:cc(ng|gh|sl|lr|gm)",
       "destination": "/:cc/credit-book-app",
       "permanent": false
+    },
+    {
+      "source": "/:cc(ng|gh|sl|lr|gm)/",
+      "destination": "/:cc/credit-book-app",
+      "permanent": false
+    },
+    {
+      "source": "/NG",
+      "destination": "/ng/credit-book-app",
+      "permanent": false
+    },
+    {
+      "source": "/GH",
+      "destination": "/gh/credit-book-app",
+      "permanent": false
+    },
+    {
+      "source": "/SL",
+      "destination": "/sl/credit-book-app",
+      "permanent": false
+    },
+    {
+      "source": "/LR",
+      "destination": "/lr/credit-book-app",
+      "permanent": false
+    },
+    {
+      "source": "/GM",
+      "destination": "/gm/credit-book-app",
+      "permanent": false
+    },
+    {
+      "source": "/:cc(ng|gh|sl|lr|gm)/credit-book-app/",
+      "destination": "/:cc/credit-book-app",
+      "permanent": true
+    },
+    {
+      "source": "/ng/kippa-alternative/",
+      "destination": "/ng/kippa-alternative",
+      "permanent": true
+    },
+    {
+      "source": "/:page(credit-book-app|kippa-alternative|help|pricing|whatsapp-payment-reminder|credit-book-format)/",
+      "destination": "/:page",
+      "permanent": true
     }
   ],
   "rewrites": [
