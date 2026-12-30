@@ -30,7 +30,7 @@ const dayStart = (offset: number): number => {
   d.setHours(0, 0, 0, 0);
   return d.getTime();
 };
-// App language aware: Hausa / Yoruba use the CLDR tables (lib/dueDateFormat), English the phone locale.
+// App language aware: Hausa / Yoruba use the day/month tables (lib/dueDateFormat), English the phone locale.
 const wk = (t: number): string => formatDueWeekday(t);
 const dayLong = (t: number): string => formatDueWeekdayDate(t);
 const groupDigits = (kobo: number): string =>
