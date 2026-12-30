@@ -992,31 +992,32 @@ export const ha: Record<MessageKey, string> = {
 };
 
 /**
- * Weekday and month names for due dates ("Will pay on" / "Pays on …") in Hausa and Yoruba.
+ * Weekday and month names for due dates ("Will pay on" / "Pays on …") in Hausa.
  *
  * Static tables on purpose: cheap Android browsers may ship without ha/yo Intl data, so we never
  * ask Intl for these. English keeps the phone's own locale (unchanged).
  *
- * Sources (checked Dec 9 2026):
- * - Unicode CLDR 49, cldr-dates-full/main/{ha,yo}/ca-gregorian.json
- *   https://github.com/unicode-org/cldr-json/tree/main/cldr-json/cldr-dates-full/main
- *   days/months format wide + abbreviated; availableFormats MMMEd, MMMd.
- * - Node 24 full ICU (ICU 78.3, CLDR 48) Intl.DateTimeFormat output: identical strings and order.
- * - Cross-check, Hausa: UW–Madison LCTL "Days of the week & months of the year" and Peace Corps
- *   Niger "An Introduction to the Hausa Language": Lahadi … Asabar, Janairu … Disamba (they spell
- *   February "Fabarairu", April "Afrilu"; CLDR has Faburairu, Afirilu, kept here).
- * - Cross-check, Yoruba: UW–Madison LCTL "Reviewing Days and Months in Yoruba", Toobi, Preply:
- *   Ọjọ́ Àìkú … Ọjọ́ Àbámẹ́ta; Oṣù Ṣẹ́rẹ́ … Oṣù Ọ̀pẹ̀. Tone marks vary between sites (e.g. Thursday
- *   Ọjọ́bọ̀ vs CLDR Ọjọ́bọ); CLDR spelling is used.
- *
- * Weekdays: Hausa uses CLDR abbreviated (Lah, Lit … like "Fri"); Yoruba uses CLDR wide, because its
- * abbreviated forms drop "Ọjọ́" for most days (Ẹtì instead of Ọjọ́ Ẹtì).
- * Order follows CLDR MMMEd / MMMd: ha "Jum, Dis 11"; yo "11 Oṣù Ọ̀pẹ̀, Ọjọ́ Ẹtì".
+ * Standard names: Lahadi … Asabar, Janairu … Disamba.
+ * Preview order: "Juma'a 1 Janairu".
  */
 export const dueDateNames: DueDateNames = {
-  weekdays: ['Lah', 'Lit', 'Tal', 'Lar', 'Alh', 'Jum', 'Asa'],
-  months: ['Jan', 'Fab', 'Mar', 'Afi', 'May', 'Yun', 'Yul', 'Agu', 'Sat', 'Okt', 'Nuw', 'Dis'],
-  weekdayMonthDay: 'E, MMM d',
-  monthDay: 'MMM d',
+  weekdays: ['Lahadi', 'Litinin', 'Talata', 'Laraba', 'Alhamis', "Juma'a", 'Asabar'],
+  months: [
+    'Janairu',
+    'Faburairu',
+    'Maris',
+    'Afirilu',
+    'Mayu',
+    'Yuni',
+    'Yuli',
+    'Agusta',
+    'Satumba',
+    'Oktoba',
+    'Nuwamba',
+    'Disamba',
+  ],
+  weekdayMonthDay: 'E d MMM',
+  monthDay: 'd MMM',
+  monthDayYear: 'd MMM yyyy',
 };
 

@@ -3,11 +3,12 @@ export interface DueDateNames {
   weekdays: readonly [string, string, string, string, string, string, string];
   /** January first. */
   months: readonly [string, string, string, string, string, string, string, string, string, string, string, string];
-  /** CLDR MMMEd with E = weekday, MMM = month, d = day of month. */
+  /** Weekday + day + month. Tokens: E = weekday, d = day of month, MMM = month. */
   weekdayMonthDay: string;
-  /** CLDR MMMd. */
+  /** Day + month. */
   monthDay: string;
-  /** CLDR yMMMd (customer page "Due …"). */
+  /** Day + month + year (customer page "Due …"). Token yyyy = year. */
+  monthDayYear: string;
 }
 
 /** Registry for the ha / yo due-date tables, which ship inside the lazy ha / yo string chunks. */

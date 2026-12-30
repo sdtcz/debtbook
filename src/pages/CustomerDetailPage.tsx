@@ -35,6 +35,7 @@ function loadPdfModules() {
 import { dueState, isOverdue, lastPaymentAt } from '../db/repo';
 import type { ToastAction } from '../hooks/useToast';
 import { deviceLocale } from '../lib/dates';
+import { formatDueDate } from '../lib/dueDateFormat';
 
 interface Props {
   id: string;
@@ -258,7 +259,7 @@ export function CustomerDetailPage({ id, toast }: Props) {
               {paidAt && <p class="balance-soft-hint">{t('home.lastPaid', { date: fmtDue(paidAt) })}</p>}
               {customer.dueAt && (
                 <p class="balance-soft-hint">
-                  {t('customer.due', { date: fmtDue(customer.dueAt) })}
+                  {t('customer.due', { date: formatDueDate(customer.dueAt, deviceLocale()) })}
                   {overdue ? t('customer.overdueSuffix') : ''}
                 </p>
               )}
