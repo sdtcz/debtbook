@@ -45,6 +45,8 @@ const TZ_COUNTRY: Readonly<Record<string, string>> = {
   'Africa/Freetown': 'SL',
   'Africa/Monrovia': 'LR',
   'Africa/Banjul': 'GM',
+  'Africa/Nairobi': 'KE',
+  'Africa/Kampala': 'UG',
 };
 
 export function deviceCountry(
@@ -54,7 +56,7 @@ export function deviceCountry(
   if (TZ_COUNTRY[timeZone]) return TZ_COUNTRY[timeZone];
   if (deviceSaysNigeria(timeZone, languages)) return 'NG';
   for (const l of languages) {
-    const m = /[-_](GH|SL|LR|GM)$/i.exec(l || '');
+    const m = /[-_](GH|SL|LR|GM|KE|UG)$/i.exec(l || '');
     if (m) return m[1].toUpperCase();
   }
   return null;

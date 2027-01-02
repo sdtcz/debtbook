@@ -12,7 +12,7 @@ const served = (path: string) => v.rewrites.some((x) => x.source === path);
 
 describe('trailing-slash and capitalised links', () => {
   it('send /gh/ style short links to the country page (temporary, like /gh)', () => {
-    const r = find('/:cc(ng|gh|sl|lr|gm)/');
+    const r = find('/:cc(ng|gh|sl|lr|gm|ke|ug)/');
     expect(r?.destination).toBe('/:cc/credit-book-app');
     expect(r?.permanent).toBe(false);
   });
@@ -26,7 +26,7 @@ describe('trailing-slash and capitalised links', () => {
   });
 
   it('drop the trailing slash on country pages and SEO pages, only towards pages that are served', () => {
-    expect(find('/:cc(ng|gh|sl|lr|gm)/credit-book-app/')).toMatchObject({ destination: '/:cc/credit-book-app', permanent: true });
+    expect(find('/:cc(ng|gh|sl|lr|gm|ke|ug)/credit-book-app/')).toMatchObject({ destination: '/:cc/credit-book-app', permanent: true });
     expect(find('/ng/kippa-alternative/')).toMatchObject({ destination: '/ng/kippa-alternative', permanent: true });
     expect(served('/ng/kippa-alternative')).toBe(true);
     const r = find(`/:page(${PAGES.join('|')})/`);
@@ -38,7 +38,7 @@ describe('trailing-slash and capitalised links', () => {
     const host = v.redirects.findIndex((x) => Array.isArray(x.has));
     expect(host).toBe(0);
     const added = v.redirects.filter((x) => x.source.endsWith('/') || /^\/[A-Z]{2}$/.test(x.source));
-    expect(added.length).toBe(13); // + /ha/, /yo/, /HA, /YO and the two language-page trailing slashes (Jan 2027)
+    expect(added.length).toBe(15); // + /KE, /UG (Jan 2027) // + /ha/, /yo/, /HA, /YO and the two language-page trailing slashes (Jan 2027)
     for (const r of added) {
       expect(r.has).toBeUndefined();
       expect(v.redirects.indexOf(r)).toBeGreaterThan(host);

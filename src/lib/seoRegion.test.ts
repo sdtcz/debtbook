@@ -62,7 +62,7 @@ describe('region-neutral SEO pages + /ng/ variants', () => {
         ['en', `${B}/${p.name}`],
         ['en-NG', `${B}/ng/${p.name}`],
         // Wave 1 (Dec 2026): credit-book-app also has Ghana, Sierra Leone, Liberia and The Gambia versions.
-        ...(p.name === 'credit-book-app' ? ['gh', 'sl', 'lr', 'gm'].map((k) => [`en-${k.toUpperCase()}`, `${B}/${k}/${p.name}`]) : []),
+        ...(p.name === 'credit-book-app' ? ['gh', 'sl', 'lr', 'gm', 'ke', 'ug'].map((k) => [`en-${k.toUpperCase()}`, `${B}/${k}/${p.name}`]) : []),
         // Hausa and Yoruba pages (Jan 2027).
         ...(p.name === 'credit-book-app' ? ['ha', 'yo'].map((k) => [k, `${B}/${k}/${p.name}`]) : []),
       ];

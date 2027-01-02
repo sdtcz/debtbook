@@ -15,6 +15,8 @@ BashiBook is made by S.O TECHNOLOGY LLC. The app is in English, Hausa and Yoruba
 - [Credit book app for shops in Sierra Leone](https://bashibook.app/sl/credit-book-app)
 - [Credit book app for shops in Liberia](https://bashibook.app/lr/credit-book-app)
 - [Credit book app for shops in The Gambia](https://bashibook.app/gm/credit-book-app)
+- [Credit book app for shops in Kenya](https://bashibook.app/ke/credit-book-app)
+- [Credit book app for shops in Uganda](https://bashibook.app/ug/credit-book-app)
 - [Credit book format with a filled-in example](https://bashibook.app/credit-book-format)
 - [WhatsApp payment reminder messages](https://bashibook.app/whatsapp-payment-reminder)
 - [Kippa alternative](https://bashibook.app/kippa-alternative)

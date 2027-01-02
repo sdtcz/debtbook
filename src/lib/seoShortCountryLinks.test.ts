@@ -12,7 +12,7 @@ const r = v.redirects.find((x) => x.destination === '/:cc/credit-book-app');
 
 describe('short country links', () => {
   it('send /ng /gh /sl /lr /gm to the country page with a temporary redirect on every host', () => {
-    expect(r?.source).toBe('/:cc(ng|gh|sl|lr|gm)');
+    expect(r?.source).toBe('/:cc(ng|gh|sl|lr|gm|ke|ug)');
     expect(r?.permanent).toBe(false);
     expect(r?.has).toBeUndefined();
   });
