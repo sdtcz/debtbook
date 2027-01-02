@@ -38,7 +38,7 @@ describe('trailing-slash and capitalised links', () => {
     const host = v.redirects.findIndex((x) => Array.isArray(x.has));
     expect(host).toBe(0);
     const added = v.redirects.filter((x) => x.source.endsWith('/') || /^\/[A-Z]{2}$/.test(x.source));
-    expect(added.length).toBe(9);
+    expect(added.length).toBe(13); // + /ha/, /yo/, /HA, /YO and the two language-page trailing slashes (Jan 2027)
     for (const r of added) {
       expect(r.has).toBeUndefined();
       expect(v.redirects.indexOf(r)).toBeGreaterThan(host);

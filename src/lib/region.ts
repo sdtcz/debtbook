@@ -4,6 +4,7 @@
  *
  * Order: cached /api/geo answer (country from the hosting edge, works offline once cached)
  * → device hints (Africa/Lagos time zone, an en-NG / *-NG locale) → neutral (null).
+
  */
 import { setRegionCountry, setRegionNigeria } from '../i18n';
 
@@ -38,12 +39,33 @@ function safeTimeZone(): string {
   }
 }
 
+const TZ_COUNTRY: Readonly<Record<string, string>> = {
+  'Africa/Lagos': 'NG',
+  'Africa/Accra': 'GH',
+  'Africa/Freetown': 'SL',
+  'Africa/Monrovia': 'LR',
+  'Africa/Banjul': 'GM',
+};
+
+export function deviceCountry(
+  timeZone = safeTimeZone(),
+  languages: readonly string[] = typeof navigator !== 'undefined' ? navigator.languages || [navigator.language] : [],
+): string | null {
+  if (TZ_COUNTRY[timeZone]) return TZ_COUNTRY[timeZone];
+  if (deviceSaysNigeria(timeZone, languages)) return 'NG';
+  for (const l of languages) {
+    const m = /[-_](GH|SL|LR|GM)$/i.exec(l || '');
+    if (m) return m[1].toUpperCase();
+  }
+  return null;
+}
+
 /** Best known ISO country, or null (neutral). Geo answer wins over device hints. */
 export function getCountry(): string | null {
   const cached = readCache();
   if (cached?.c) return cached.c;
   if (deviceSaysNigeria()) return 'NG';
-  return null;
+  return deviceCountry();
 }
 
 export function isNigeria(): boolean {

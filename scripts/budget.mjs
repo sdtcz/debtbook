@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 const BUDGET_KB = {
-  startupJs: 42, // app.js + chunks the HTML modulepreloads (was 50.3 kB as one file, Oct 2026)
+  startupJs: 42.1, // app.js + chunks the HTML modulepreloads (was 50.3 kB as one file, Oct 2026; 42 -> 42.1 Jan 2027: device time zone names the country now that Fly sends no geo header)
   entryJs: 24, // app.js alone: re-sent on every deploy
   css: 18,
   firstVisit: 80, // HTML + startup JS + CSS + Setup screen chunk (what a new phone needs to start)

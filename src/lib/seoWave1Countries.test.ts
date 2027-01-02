@@ -34,6 +34,8 @@ const ALTERNATES = [
   ['en-SL', `${B}/sl/credit-book-app`],
   ['en-LR', `${B}/lr/credit-book-app`],
   ['en-GM', `${B}/gm/credit-book-app`],
+  ['ha', `${B}/ha/credit-book-app`],
+  ['yo', `${B}/yo/credit-book-app`],
 ];
 
 const alternates = (html: string) => [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => [m[1], m[2]]);
@@ -201,8 +203,8 @@ describe('Wave 1 wiring shared by all four pages', () => {
 
   it('the PWA fallback denylist covers the four country folders', () => {
     const m = viteConfig.match(/navigateFallbackDenylist: \[(.*)\],/)![1];
-    expect(m).toContain('/^\\/(gh|sl|lr|gm)\\//');
-    const re = /^\/(gh|sl|lr|gm)\//;
+    expect(m).toContain('/^\\/(gh|sl|lr|gm|ha|yo)\\//');
+    const re = /^\/(gh|sl|lr|gm|ha|yo)\//;
     for (const p of ['/gh/credit-book-app', '/sl/credit-book-app', '/lr/credit-book-app', '/gm/credit-book-app']) expect(re.test(p)).toBe(true);
     expect(re.test('/credit-book-app')).toBe(false);
   });

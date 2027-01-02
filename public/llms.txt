@@ -1,0 +1,22 @@
+# BashiBook
+
+> BashiBook is a free credit book app for small shops. It records who owes the shop, sends polite WhatsApp reminders, and works offline once opened. The book stays on the phone. No sign-up.
+
+BashiBook is made by S.O TECHNOLOGY LLC. The app is in English, Hausa and Yoruba. Amounts use the shop's own currency, such as Naira (₦) in Nigeria and Ghana cedi (GH₵) in Ghana.
+
+## Pages
+
+- [BashiBook home](https://bashibook.app/): start the free credit book.
+- [Credit book app for small shops](https://bashibook.app/credit-book-app): what the app does, in English.
+- [Credit book app for Nigerian shops](https://bashibook.app/ng/credit-book-app): Nigeria page, with English, Pidgin, Hausa and Yoruba sections.
+- [Credit book app in Hausa](https://bashibook.app/ha/credit-book-app)
+- [Credit book app in Yoruba](https://bashibook.app/yo/credit-book-app)
+- [Credit book app for shops in Ghana](https://bashibook.app/gh/credit-book-app)
+- [Credit book app for shops in Sierra Leone](https://bashibook.app/sl/credit-book-app)
+- [Credit book app for shops in Liberia](https://bashibook.app/lr/credit-book-app)
+- [Credit book app for shops in The Gambia](https://bashibook.app/gm/credit-book-app)
+- [Credit book format with a filled-in example](https://bashibook.app/credit-book-format)
+- [WhatsApp payment reminder messages](https://bashibook.app/whatsapp-payment-reminder)
+- [Kippa alternative](https://bashibook.app/kippa-alternative)
+- [Pricing](https://bashibook.app/pricing): the credit book is free. Optional Pro adds encrypted cloud backup.
+- [Help & FAQ](https://bashibook.app/help)
