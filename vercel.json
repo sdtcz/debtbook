@@ -30,12 +30,12 @@
       "permanent": false
     },
     {
-      "source": "/:cc(ng|gh|sl|lr|gm)",
+      "source": "/:cc(ng|gh|sl|lr|gm|ke|ug)",
       "destination": "/:cc/credit-book-app",
       "permanent": false
     },
     {
-      "source": "/:cc(ng|gh|sl|lr|gm)/",
+      "source": "/:cc(ng|gh|sl|lr|gm|ke|ug)/",
       "destination": "/:cc/credit-book-app",
       "permanent": false
     },
@@ -65,7 +65,17 @@
       "permanent": false
     },
     {
-      "source": "/:cc(ng|gh|sl|lr|gm)/credit-book-app/",
+      "source": "/UG",
+      "destination": "/ug/credit-book-app",
+      "permanent": false
+    },
+    {
+      "source": "/KE",
+      "destination": "/ke/credit-book-app",
+      "permanent": false
+    },
+    {
+      "source": "/:cc(ng|gh|sl|lr|gm|ke|ug)/credit-book-app/",
       "destination": "/:cc/credit-book-app",
       "permanent": true
     },
@@ -149,6 +159,14 @@
     {
       "source": "/yo/credit-book-app",
       "destination": "/yo/credit-book-app.html"
+    },
+    {
+      "source": "/ke/credit-book-app",
+      "destination": "/ke/credit-book-app.html"
+    },
+    {
+      "source": "/ug/credit-book-app",
+      "destination": "/ug/credit-book-app.html"
     },
     {
       "source": "/help",

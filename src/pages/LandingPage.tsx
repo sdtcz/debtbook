@@ -5,6 +5,9 @@ import { QrCode } from '../components/QrCode';
 import { useLocale } from '../hooks/useLocale';
 import { isRegionNigeria, t as tr } from '../i18n';
 import { KB_APP, KB_MEASURED, KB_OPEN } from '../lib/sizes';
+import { getCountry } from '../lib/region';
+import { currencyForCountry, defaultCurrency } from '../lib/currency';
+import { formatMoney } from '../lib/money';
 import '../styles/landing.css';
 
 const FEATURES = [
@@ -56,6 +59,11 @@ export function LandingPage({ onUseAppHere }: Props) {
   // Landing copy is English; {{shops}} is "Nigerian shops" only for visitors in Nigeria.
   const enShops = tr(ng ? 'region.shopsNG' : 'region.shops', undefined, 'en');
   const seo = ng ? '/ng' : '';
+  // Demo amounts use the visitor's own currency, the same way Setup picks it: Nigeria gets NGN,
+  // Kenya KES, Uganda UGX, Wave 1 countries theirs. Unknown country keeps the neutral $ demo.
+  const demoCountry = getCountry();
+  const demoCur = demoCountry && currencyForCountry(demoCountry) ? defaultCurrency(ng, undefined, demoCountry) : 'USD';
+  const dm = (units: number) => formatMoney(units * 100, demoCur);
   const cta = useRef<HTMLButtonElement>(null);
   const [sticky, setSticky] = useState(false);
 
@@ -166,8 +174,8 @@ export function LandingPage({ onUseAppHere }: Props) {
                 <div class="lp-tot">
                   <small>Customers owe you</small>
                   <b>
-                    <span class="f1">$148</span>
-                    <span class="f3">$123</span>
+                    <span class="f1">{dm(148)}</span>
+                    <span class="f3">{dm(123)}</span>
                   </b>
                   <em>3 customers · 1 due today</em>
                 </div>
@@ -185,10 +193,10 @@ export function LandingPage({ onUseAppHere }: Props) {
                   </div>
                   <div class="lp-amt">
                     <span class="f1">
-                      $25<i class="lp-pill owe">Owes you</i>
+                      {dm(25)}<i class="lp-pill owe">Owes you</i>
                     </span>
                     <span class="f3">
-                      $0<i class="lp-pill set">Settled ✓</i>
+                      {dm(0)}<i class="lp-pill set">Settled ✓</i>
                     </span>
                   </div>
                 </div>
@@ -197,7 +205,7 @@ export function LandingPage({ onUseAppHere }: Props) {
                     <div class="lp-just">
                       <div class="h"><i>✓</i> Credit recorded</div>
                       <b>Sam · 2 bags of rice</b>
-                      <small>$25 · just now</small>
+                      <small>{dm(25)} · just now</small>
                     </div>
                     <div class="lp-rb">💬 Remind Sam on WhatsApp</div>
                   </div>
@@ -207,7 +215,7 @@ export function LandingPage({ onUseAppHere }: Props) {
                       <span>✓✓</span>
                     </div>
                     <div class="lp-bub">
-                      Hello Sam, this is Grace's Corner Shop. Your balance is $25 (2 bags of rice). Thank you!
+                      Hello Sam, this is Grace's Corner Shop. Your balance is {dm(25)} (2 bags of rice). Thank you!
                     </div>
                     <div class="lp-bub2">Sent it now 👍</div>
                   </div>
@@ -218,11 +226,11 @@ export function LandingPage({ onUseAppHere }: Props) {
                     <b>
                       Ama <i class="lp-due">Due today</i>
                     </b>
-                    <small>Paid $12 of $30</small>
+                    <small>Paid {dm(12)} of {dm(30)}</small>
                   </div>
                   <div class="lp-amt">
                     <span>
-                      $18<i class="lp-pill owe">Owes you</i>
+                      {dm(18)}<i class="lp-pill owe">Owes you</i>
                     </span>
                   </div>
                 </div>
@@ -234,7 +242,7 @@ export function LandingPage({ onUseAppHere }: Props) {
                   </div>
                   <div class="lp-amt">
                     <span>
-                      $105<i class="lp-pill owe">Owes you</i>
+                      {dm(105)}<i class="lp-pill owe">Owes you</i>
                     </span>
                   </div>
                 </div>

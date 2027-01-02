@@ -87,7 +87,7 @@ export default defineConfig({
         // The app is hash-routed on "/" only; any other path goes to the network (SEO pages, real 404s).
         navigateFallbackAllowlist: [/^\/(index\.html)?(\?.*)?$/],
         // Static SEO page + crawler files are served by the network, never the app shell.
-        navigateFallbackDenylist: [/^\/api\//, /^\/kippa-alternative/, /^\/credit-book-app/, /^\/whatsapp-payment-reminder/, /^\/credit-book-format/, /^\/pricing/, /^\/ng\//, /^\/(gh|sl|lr|gm|ha|yo)\//, /^\/(robots\.txt|sitemap\.xml|llms\.txt)$/],
+        navigateFallbackDenylist: [/^\/api\//, /^\/kippa-alternative/, /^\/credit-book-app/, /^\/whatsapp-payment-reminder/, /^\/credit-book-format/, /^\/pricing/, /^\/ng\//, /^\/(gh|sl|lr|gm|ha|yo|ke|ug)\//, /^\/(robots\.txt|sitemap\.xml|llms\.txt)$/],
         // Not precached (saves ~33 kB on every first visit and every update): Hausa / Yoruba strings
         // (fetched when chosen), the marketing landing page, and icons the browser fetches itself.
         // They are cached on first use by the runtime rule below.
@@ -104,6 +104,8 @@ export default defineConfig({
           '**/gm/*.html',
           '**/ha/*.html',
           '**/yo/*.html',
+          '**/ke/*.html',
+          '**/ug/*.html',
           '**/404.html',
           '**/help.html',
           '**/assets/ha-*.js',
