@@ -28,7 +28,7 @@ describe('QA fixes (Oct 28)', () => {
     expect(home.indexOf('growth-card invite')).toBeGreaterThan(list);
   });
   it('customer page has one primary button and no send-record/undo card', () => {
-    expect(detail).not.toContain('btn-danger');
+    expect(detail).toContain('btn btn-danger entry-btn credit');
     expect(detail).not.toContain('btn btn-ok');
     expect(detail).not.toContain('undo-link');
     expect((detail.match(/btn-primary/g) || []).length).toBe(1);

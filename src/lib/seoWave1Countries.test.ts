@@ -72,7 +72,7 @@ describe.each(WAVE)('/$k/credit-book-app ($name)', (w) => {
     expect(html).toMatch(/<meta name="description" content="[^"]{50,160}">/);
     expect(html).toContain(`<meta name="description" content="BashiBook is a free credit book app for shops in ${w.name}.`);
     expect(html).toContain('<meta name="robots" content="index,follow">');
-    expect(html).toContain('<meta property="og:image" content="https://bashibook.app/og-image.png">'); // never the Pidgin image
+    expect(html).toContain('<meta property="og:image" content="https://bashibook.app/og-image-v2.png">'); // never the Pidgin image
     expect(html).not.toContain('og-image-ng');
   });
 
@@ -147,7 +147,7 @@ describe.each(WAVE)('/$k/credit-book-app ($name)', (w) => {
     expect(text).toContain(`${B}/${w.k}/credit-book-app?src=cb-${w.k}-share`);
     expect(text).toContain(`shops in ${w.name}`);
     const code = scripts(html)[0];
-    const links = [{ href: `/?app=1&src=cb-${w.k}`, setAttribute(_: string, v: string) { this.href = v; } }];
+    const links = [{ href: `/?app=1&src=cb-${w.k}`, getAttribute() { return this.href; }, setAttribute(_: string, v: string) { this.href = v; } }];
     new Function('location', 'document', code)({ search: '?src=Radio' }, { querySelectorAll: () => links });
     expect(links[0].href).toBe('/?app=1&src=cb-radio');
   });

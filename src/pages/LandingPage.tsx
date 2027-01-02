@@ -56,6 +56,17 @@ export function LandingPage({ onUseAppHere }: Props) {
   const href = `${PUBLIC_APP_URL}/`;
   useLocale(); // re-render when the region answer arrives
   const ng = isRegionNigeria();
+  const demo = {
+    total: '₦74,000',
+    after: '₦61,500',
+    sam: '₦12,500',
+    settled: '₦0',
+    ama: '₦9,000',
+    tom: '₦52,500',
+    amaPaid: 'Paid ₦4,500 of ₦13,500',
+    justNow: '₦12,500 · just now',
+    wa: "Hello Sam, this is Grace's Corner Shop. Your balance is ₦12,500 (2 bags of rice). Thank you!",
+  };
   // Landing copy is English; {{shops}} is "Nigerian shops" only for visitors in Nigeria.
   const enShops = tr(ng ? 'region.shopsNG' : 'region.shops', undefined, 'en');
   const seo = ng ? '/ng' : '';
@@ -133,6 +144,7 @@ export function LandingPage({ onUseAppHere }: Props) {
           </div>
         </nav>
 
+        <main>
         <header class="lp-hero">
           <div>
             <span class="lp-kick">
@@ -174,8 +186,8 @@ export function LandingPage({ onUseAppHere }: Props) {
                 <div class="lp-tot">
                   <small>Customers owe you</small>
                   <b>
-                    <span class="f1">{dm(148)}</span>
-                    <span class="f3">{dm(123)}</span>
+                    <span class="f1">{ng ? demo.total : dm(148)}</span>
+                    <span class="f3">{ng ? demo.after : dm(123)}</span>
                   </b>
                   <em>3 customers · 1 due today</em>
                 </div>
@@ -193,10 +205,10 @@ export function LandingPage({ onUseAppHere }: Props) {
                   </div>
                   <div class="lp-amt">
                     <span class="f1">
-                      {dm(25)}<i class="lp-pill owe">Owes you</i>
+                      {ng ? demo.sam : dm(25)}<i class="lp-pill owe">Owes you</i>
                     </span>
                     <span class="f3">
-                      {dm(0)}<i class="lp-pill set">Settled ✓</i>
+                      {ng ? demo.settled : dm(0)}<i class="lp-pill set">Settled ✓</i>
                     </span>
                   </div>
                 </div>
@@ -205,7 +217,7 @@ export function LandingPage({ onUseAppHere }: Props) {
                     <div class="lp-just">
                       <div class="h"><i>✓</i> Credit recorded</div>
                       <b>Sam · 2 bags of rice</b>
-                      <small>{dm(25)} · just now</small>
+                      <small>{ng ? demo.justNow : dm(25) + ' · just now'}</small>
                     </div>
                     <div class="lp-rb">💬 Remind Sam on WhatsApp</div>
                   </div>
@@ -215,7 +227,7 @@ export function LandingPage({ onUseAppHere }: Props) {
                       <span>✓✓</span>
                     </div>
                     <div class="lp-bub">
-                      Hello Sam, this is Grace's Corner Shop. Your balance is {dm(25)} (2 bags of rice). Thank you!
+                      {ng ? demo.wa : "Hello Sam, this is Grace's Corner Shop. Your balance is " + dm(25) + " (2 bags of rice). Thank you!"}
                     </div>
                     <div class="lp-bub2">Sent it now 👍</div>
                   </div>
@@ -226,11 +238,11 @@ export function LandingPage({ onUseAppHere }: Props) {
                     <b>
                       Ama <i class="lp-due">Due today</i>
                     </b>
-                    <small>Paid {dm(12)} of {dm(30)}</small>
+                    <small>{ng ? demo.amaPaid : 'Paid ' + dm(12) + ' of ' + dm(30)}</small>
                   </div>
                   <div class="lp-amt">
                     <span>
-                      {dm(18)}<i class="lp-pill owe">Owes you</i>
+                      {ng ? demo.ama : dm(18)}<i class="lp-pill owe">Owes you</i>
                     </span>
                   </div>
                 </div>
@@ -242,7 +254,7 @@ export function LandingPage({ onUseAppHere }: Props) {
                   </div>
                   <div class="lp-amt">
                     <span>
-                      {dm(105)}<i class="lp-pill owe">Owes you</i>
+                      {ng ? demo.tom : dm(105)}<i class="lp-pill owe">Owes you</i>
                     </span>
                   </div>
                 </div>
@@ -367,6 +379,7 @@ export function LandingPage({ onUseAppHere }: Props) {
             </div>
           </div>
         </section>
+        </main>
       </div>
       <footer class="lp-foot">
         <div class="lp-w">

@@ -19,6 +19,8 @@ describe('/whatsapp-payment-reminder static page', () => {
     expect(alts).toEqual([
       ['x-default', `${B}/whatsapp-payment-reminder`],
       ['en', `${B}/whatsapp-payment-reminder`],
+      ['ha', `${B}/whatsapp-payment-reminder#ha`],
+      ['yo', `${B}/whatsapp-payment-reminder#yo`],
     ]);
     for (const lang of ['en', 'ha', 'yo']) expect(html).toContain(`<section id="${lang}" lang="${lang}">`);
     expect(html).toContain('#ha,#yo{display:none}'); // one language at a time, English default
@@ -66,14 +68,17 @@ describe('/whatsapp-payment-reminder static page', () => {
   it('tags app links src=wr, passes ?src through as wr-<src>, and has a WhatsApp share link', () => {
     const ctas = html.match(/<a class="cta" href="[^"]+">/g) || [];
     expect(ctas.length).toBe(4);
-    for (const a of ctas) expect(a).toContain('href="/?app=1&amp;src=wr"');
-    const run = (search: string) => {
-      const links = [{ href: '/?app=1&src=wr', setAttribute(_: string, v: string) { this.href = v; } }];
+    for (const a of ctas) expect(a).toMatch(/href="\/\?app=1&amp;src=wr(?:&amp;lang=(?:ha|yo))?"/);
+    expect(ctas.filter((a) => a.includes('lang=ha'))).toHaveLength(1);
+    expect(ctas.filter((a) => a.includes('lang=yo'))).toHaveLength(1);
+    const run = (search: string, href = '/?app=1&src=wr') => {
+      const links = [{ href, getAttribute() { return this.href; }, setAttribute(_: string, v: string) { this.href = v; } }];
       new Function('location', 'document', scripts()[0])({ search }, { querySelectorAll: () => links });
       return links[0].href;
     };
     expect(run('')).toBe('/?app=1&src=wr');
     expect(run('?src=WhatsApp')).toBe('/?app=1&src=wr-whatsapp');
+    expect(run('?src=WhatsApp', '/?app=1&src=wr&lang=yo')).toBe('/?app=1&src=wr-whatsapp&lang=yo');
     expect(run('?src=%3Cscript%3E"')).toBe('/?app=1&src=wr-script');
     expect(run('?src=' + 'a'.repeat(40))).toBe(`/?app=1&src=wr-${'a'.repeat(20)}`);
     const share = /<a class="share" href="https:\/\/wa\.me\/\?text=([^"]+)"/.exec(html);

@@ -18,7 +18,8 @@ afterEach(() => setRegionNigeria(false));
 describe('logo pack (speech-bubble B)', () => {
   it('ships every pack file, small enough for 2G', () => {
     const max: Record<string, number> = {
-      'favicon.ico': 4e3, 'favicon.svg': 1e3, 'apple-touch-icon.png': 4e3, 'og-image.png': 40e3, 'og-image-ng.png': 40e3,
+      'favicon.ico': 4e3, 'favicon.svg': 1e3, 'apple-touch-icon.png': 4e3,
+      'og-image.png': 40e3, 'og-image-ng.png': 40e3, 'og-image-v2.png': 40e3, 'og-image-ng-v2.png': 40e3,
       'icons/icon.svg': 2e3, 'icons/icon-192.png': 5e3, 'icons/icon-512.png': 12e3, 'icons/maskable-192.png': 4e3,
       'icons/icon-maskable-512.png': 8e3, 'brand/wordmark.svg': 6e3, 'brand/wordmark-reverse.svg': 6e3,
     };
@@ -45,7 +46,7 @@ describe('logo pack (speech-bubble B)', () => {
   });
 
   it('index: 1200×630 share image, svg favicon, root apple-touch-icon', () => {
-    expect(indexHtml).toContain('content="https://bashibook.app/og-image.png"');
+    expect(indexHtml).toContain('content="https://bashibook.app/og-image-v2.png"');
     expect(indexHtml).toContain('<meta property="og:image:width" content="1200" />');
     expect(indexHtml).toContain('<meta name="twitter:card" content="summary_large_image" />');
     expect(indexHtml).toContain('href="/favicon.svg"');
@@ -55,11 +56,11 @@ describe('logo pack (speech-bubble B)', () => {
 
   it('share images follow the region rule: Pidgin tagline only on /ng/ pages', () => {
     for (const h of [cbNeutral, kaNeutral]) {
-      expect(h).toContain('/og-image.png"');
+      expect(h).toContain('/og-image-v2.png"');
       expect(h).not.toContain('og-image-ng');
       expect(h).not.toContain('Write am');
     }
-    for (const h of [cbNg, kaNg]) expect(h).toContain('/og-image-ng.png"');
+    for (const h of [cbNg, kaNg]) expect(h).toContain('/og-image-ng-v2.png"');
   });
 
   it('SUPPORT_EMAIL is the live support inbox', () => {

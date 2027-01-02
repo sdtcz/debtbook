@@ -35,10 +35,12 @@ describe('/kippa-alternative static page', () => {
   it('passes ?src= through to the app link, sanitised, with the static href as fallback', () => {
     const ctas = html.match(/<a class="cta" href="[^"]+">/g) || [];
     expect(ctas.length).toBe(4);
-    for (const a of ctas) expect(a).toContain('href="/?app=1&amp;src=kippa"');
+    for (const a of ctas) expect(a).toMatch(/href="\/\?app=1&amp;src=kippa(?:&amp;lang=(?:ha|yo))?"/);
+    expect(ctas.filter((a) => a.includes('lang=ha'))).toHaveLength(1);
+    expect(ctas.filter((a) => a.includes('lang=yo'))).toHaveLength(1);
     const code = html.match(/<script>\n([\s\S]*?)<\/script>/)![1];
     const run = (search: string) => {
-      const links = [0, 1].map(() => ({ href: '/?app=1&src=kippa', setAttribute(_: string, v: string) { this.href = v; } }));
+      const links = [0, 1].map(() => ({ href: '/?app=1&src=kippa', getAttribute() { return this.href; }, setAttribute(_: string, v: string) { this.href = v; } }));
       new Function('location', 'document', code)({ search }, { querySelectorAll: () => links });
       return links.map((l) => l.href);
     };

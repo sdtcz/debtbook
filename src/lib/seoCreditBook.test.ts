@@ -27,15 +27,18 @@ describe('/credit-book-app static page', () => {
   it('tags app links src=cb, passes ?src through as cb-<src>, and has a WhatsApp share link', () => {
     const ctas = html.match(/<a class="cta" href="[^"]+">/g) || [];
     expect(ctas.length).toBe(4);
-    for (const a of ctas) expect(a).toContain('href="/?app=1&amp;src=cb"');
+    for (const a of ctas) expect(a).toMatch(/href="\/\?app=1&amp;src=cb(?:&amp;lang=(?:ha|yo))?"/);
+    expect(ctas.filter((a) => a.includes('lang=ha'))).toHaveLength(1);
+    expect(ctas.filter((a) => a.includes('lang=yo'))).toHaveLength(1);
     const code = html.match(/<script>\n([\s\S]*?)<\/script>/)![1];
-    const run = (search: string) => {
-      const links = [{ href: '/?app=1&src=cb', setAttribute(_: string, v: string) { this.href = v; } }];
+    const run = (search: string, href = '/?app=1&src=cb') => {
+      const links = [{ href, getAttribute() { return this.href; }, setAttribute(_: string, v: string) { this.href = v; } }];
       new Function('location', 'document', code)({ search }, { querySelectorAll: () => links });
       return links[0].href;
     };
     expect(run('')).toBe('/?app=1&src=cb');
     expect(run('?src=Nairaland')).toBe('/?app=1&src=cb-nairaland');
+    expect(run('?src=Nairaland', '/?app=1&src=cb&lang=ha')).toBe('/?app=1&src=cb-nairaland&lang=ha');
     expect(run('?src=%3Cscript%3E"')).toBe('/?app=1&src=cb-script');
     const share = /<a class="share" href="https:\/\/wa\.me\/\?text=([^"]+)"/.exec(html);
     expect(share).not.toBeNull();

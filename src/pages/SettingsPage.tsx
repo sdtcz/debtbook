@@ -88,6 +88,7 @@ import {
   writeChasePrefsToStorage,
 } from '../lib/chaseReminders';
 import { deviceLocale } from '../lib/dates';
+import type { InstallSettingsRow as InstallSettingsRowType } from '../components/InstallPrompt';
 
 interface Props {
   toast: (msg: string, opts?: { ms?: number; action?: ToastAction }) => void;
@@ -115,6 +116,7 @@ export function SettingsPage({ toast, onPinChanged, onLoggedOut }: Props) {
   const [pro, setPro] = useState(false);
   const [trial, setTrial] = useState<TrialStatus>({ state: 'available', daysLeft: 0 });
   const [entLabel, setEntLabel] = useState('Free');
+  const [InstallRow, setInstallRow] = useState<typeof InstallSettingsRowType | null>(null);
   const [expLabel, setExpLabel] = useState('');
   const [cloudEnabled, setCloudEnabled] = useState(false);
   const [lastCloudAt, setLastCloudAt] = useState<number | undefined>();
@@ -207,6 +209,12 @@ export function SettingsPage({ toast, onPinChanged, onLoggedOut }: Props) {
   useEffect(() => {
     refresh();
   }, [locale]);
+
+  useEffect(() => {
+    import('../components/InstallPrompt')
+      .then((m) => setInstallRow(() => m.InstallSettingsRow))
+      .catch(() => {});
+  }, []);
 
   const changeLanguage = async (next: Locale) => {
     if (next === locale) return;
@@ -1631,6 +1639,7 @@ export function SettingsPage({ toast, onPinChanged, onLoggedOut }: Props) {
 
         <div class="settings-group-label">{t('settings.about')}</div>
         <div class="settings-group card settings-list">
+          {InstallRow && <InstallRow />}
           <a class="settings-row" href={`mailto:${SUPPORT_EMAIL}?subject=BashiBook%20help`}>
             <span class="settings-row-icon" aria-hidden="true">
               ?

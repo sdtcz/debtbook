@@ -31,7 +31,7 @@ describe('Hausa and Yoruba credit book pages', () => {
       });
 
       it('opens the app with its own source tag and offers a WhatsApp share', () => {
-        expect(html).toContain('href="/?app=1&amp;src=cb-' + k + '"');
+        expect(html).toContain('href="/?app=1&amp;src=cb-' + k + '&amp;lang=' + k + '"');
         expect(html).toContain('https://wa.me/?text=');
         expect(html).toContain(encodeURIComponent('https://bashibook.app/' + k + '/credit-book-app?src=cb-share'));
       });

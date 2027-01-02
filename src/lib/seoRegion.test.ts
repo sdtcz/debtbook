@@ -22,7 +22,7 @@ function alternates(html: string) {
 
 function runPassthrough(html: string, search: string, base: string) {
   const code = html.match(/<script>\n([\s\S]*?)<\/script>/)![1];
-  const links = [{ href: base, setAttribute(_: string, v: string) { this.href = v; } }];
+  const links = [{ href: base, getAttribute() { return this.href; }, setAttribute(_: string, v: string) { this.href = v; } }];
   new Function('location', 'document', code)({ search }, { querySelectorAll: () => links });
   return links[0].href;
 }
@@ -66,13 +66,29 @@ describe('region-neutral SEO pages + /ng/ variants', () => {
         // Hausa and Yoruba pages (Jan 2027).
         ...(p.name === 'credit-book-app' ? ['ha', 'yo'].map((k) => [k, `${B}/${k}/${p.name}`]) : []),
       ];
-      expect(alternates(p.neutral)).toEqual(want);
-      expect(alternates(p.ng)).toEqual(want);
+      const fragments =
+        p.name === 'credit-book-app'
+          ? []
+          : [
+              ['ha', `${B}/${p.name}#ha`],
+              ['yo', `${B}/${p.name}#yo`],
+            ];
+      const ngFragments =
+        p.name === 'credit-book-app'
+          ? []
+          : [
+              ['ha', `${B}/ng/${p.name}#ha`],
+              ['yo', `${B}/ng/${p.name}#yo`],
+            ];
+      expect(alternates(p.neutral)).toEqual([...want, ...fragments]);
+      expect(alternates(p.ng)).toEqual([...want, ...ngFragments]);
     });
     it(`${p.name}: /ng/ CTAs are tagged ${p.src}-ng and pass ?src through`, () => {
       const ctas = p.ng.match(/<a class="cta" href="[^"]+">/g) || [];
       expect(ctas.length).toBe(5);
-      for (const a of ctas) expect(a).toContain(`href="/?app=1&amp;src=${p.src}-ng"`);
+      for (const a of ctas) expect(a).toMatch(new RegExp(`href="/\\?app=1&amp;src=${p.src}-ng(?:&amp;lang=(?:ha|yo))?"`));
+      expect(ctas.filter((a) => a.includes('lang=ha'))).toHaveLength(1);
+      expect(ctas.filter((a) => a.includes('lang=yo'))).toHaveLength(1);
       const base = `/?app=1&src=${p.src}-ng`;
       expect(runPassthrough(p.ng, '', base)).toBe(base);
       expect(runPassthrough(p.ng, '?src=Tw', base)).toBe(`/?app=1&src=${p.src}-ng-tw`);
