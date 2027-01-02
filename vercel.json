@@ -70,6 +70,31 @@
       "permanent": true
     },
     {
+      "source": "/:lc(ha|yo)",
+      "destination": "/:lc/credit-book-app",
+      "permanent": false
+    },
+    {
+      "source": "/:lc(ha|yo)/",
+      "destination": "/:lc/credit-book-app",
+      "permanent": false
+    },
+    {
+      "source": "/HA",
+      "destination": "/ha/credit-book-app",
+      "permanent": false
+    },
+    {
+      "source": "/YO",
+      "destination": "/yo/credit-book-app",
+      "permanent": false
+    },
+    {
+      "source": "/:lc(ha|yo)/credit-book-app/",
+      "destination": "/:lc/credit-book-app",
+      "permanent": true
+    },
+    {
       "source": "/ng/kippa-alternative/",
       "destination": "/ng/kippa-alternative",
       "permanent": true
@@ -116,6 +141,14 @@
     {
       "source": "/gm/credit-book-app",
       "destination": "/gm/credit-book-app.html"
+    },
+    {
+      "source": "/ha/credit-book-app",
+      "destination": "/ha/credit-book-app.html"
+    },
+    {
+      "source": "/yo/credit-book-app",
+      "destination": "/yo/credit-book-app.html"
     },
     {
       "source": "/help",
