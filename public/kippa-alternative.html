@@ -9,18 +9,20 @@
 <link rel="alternate" hreflang="x-default" href="https://bashibook.app/kippa-alternative">
 <link rel="alternate" hreflang="en" href="https://bashibook.app/kippa-alternative">
 <link rel="alternate" hreflang="en-NG" href="https://bashibook.app/ng/kippa-alternative">
+<link rel="alternate" hreflang="ha" href="https://bashibook.app/kippa-alternative#ha">
+<link rel="alternate" hreflang="yo" href="https://bashibook.app/kippa-alternative#yo">
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#0f766e">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Looking for a Kippa alternative? Try BashiBook">
 <meta property="og:description" content="Your book stays on your phone, works offline once opened, free.">
 <meta property="og:url" content="https://bashibook.app/kippa-alternative">
-<meta property="og:image" content="https://bashibook.app/og-image.png">
+<meta property="og:image" content="https://bashibook.app/og-image-v2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="BashiBook logo with the tagline “Record it. Remind. Get paid.”">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://bashibook.app/og-image.png">
+<meta name="twitter:image" content="https://bashibook.app/og-image-v2.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BashiBook","applicationCategory":"FinanceApplication","operatingSystem":"Android, iOS, web browser","url":"https://bashibook.app/","description":"Free offline credit book for shops. Your book stays on your phone.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"inLanguage":["en","ha","yo"]}</script>
@@ -98,7 +100,7 @@ body:not(:has(#ha:target,#yo:target)) nav a[href="#en"],body:has(#ha:target) nav
       <li>Manhajar tana cikin Turanci, Hausa da Yarbanci.</li>
     </ul>
     <p class="small">Pro zaɓi ne ($1.99/wata ko $15/shekara): yana ƙara ajiyar gajimare mai ɓoye da maido a sabuwar waya.</p>
-    <a class="cta" href="/?app=1&amp;src=kippa">Buɗe BashiBook kyauta</a>
+    <a class="cta" href="/?app=1&amp;src=kippa&amp;lang=ha">Buɗe BashiBook kyauta</a>
   </section>
 
   <section id="yo" lang="yo">
@@ -113,7 +115,7 @@ body:not(:has(#ha:target,#yo:target)) nav a[href="#en"],body:has(#ha:target) nav
       <li>Áàpù náà wà ní Gẹ̀ẹ́sì, Hausa àti Yorùbá.</li>
     </ul>
     <p class="small">Pro jẹ́ àṣàyàn ($1.99/oṣù tàbí $15/ọdún): ó ń fi àfípadà orí ayélujára tí a pa láṣìírí kún un, àti mímú padà lórí fóònù tuntun.</p>
-    <a class="cta" href="/?app=1&amp;src=kippa">Ṣí BashiBook lọ́fẹ̀ẹ́</a>
+    <a class="cta" href="/?app=1&amp;src=kippa&amp;lang=yo">Ṣí BashiBook lọ́fẹ̀ẹ́</a>
   </section>
 </main>
 <footer>
@@ -130,7 +132,11 @@ body:not(:has(#ha:target,#yo:target)) nav a[href="#en"],body:has(#ha:target) nav
     var x = decodeURIComponent(m[1].replace(/\+/g, ' ')).toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 20);
     if (!x) return;
     var links = document.querySelectorAll('a.cta');
-    for (var i = 0; i < links.length; i++) links[i].setAttribute('href', '/?app=1&src=kippa-' + x);
+    for (var i = 0; i < links.length; i++) {
+      var h = links[i].getAttribute('href') || '';
+      var lang = /(?:^|[?&])lang=(en|ha|yo)/.exec(h);
+      links[i].setAttribute('href', '/?app=1&src=kippa-' + x + (lang ? '&lang=' + lang[1] : ''));
+    }
   } catch (e) {}
 })();
 </script>

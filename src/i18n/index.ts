@@ -144,8 +144,8 @@ function applyDocumentLang(locale: Locale): void {
 export function initLocale(shopLocale?: string | null): Locale {
   const fromShop = isLocale(shopLocale) ? shopLocale : null;
   const fromStorage = readStored();
-  // Prefer explicit localStorage; fall back to shop profile; default en
-  const next = fromStorage || fromShop || 'en';
+  const q = location.search.split('lang=')[1]?.slice(0, 2);
+  const next = fromStorage || (isLocale(q) ? q : null) || fromShop || 'en';
   if (!fromStorage) writeStored(next);
   void switchTo(next);
   return next;

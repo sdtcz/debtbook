@@ -284,7 +284,7 @@ export function CustomerDetailPage({ id, toast }: Props) {
 
         <div class="actions-grid">
           <button
-            class="btn btn-outline entry-btn credit"
+            class="btn btn-danger entry-btn credit"
             type="button"
             onClick={() => navigate(`/customers/${id}/entry/credit`)}
           >

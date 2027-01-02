@@ -6,7 +6,7 @@
  *  - "Invite a trader" message with a random device ref code (not the shop name)
  */
 import { PUBLIC_APP_URL } from '../config';
-import { t } from '../i18n';
+import { getLocale, t } from '../i18n';
 
 export type LinkSource =
   | 'rem' // reminders / receipts / statements
@@ -160,8 +160,12 @@ export function myRefCode(): string {
   return code;
 }
 
+export function inviteLink(src: LinkSource = 'inv', ref = myRefCode()): string {
+  return appLink(src, ref) + '&lang=' + getLocale();
+}
+
 export function buildInviteMessage(ref = myRefCode(), src: LinkSource = 'inv'): string {
-  return `${t('growth.inviteMessage')}\n${appLink(src, ref)}`;
+  return `${t('growth.inviteMessage')}\n${inviteLink(src, ref)}`;
 }
 
 export function openInviteWhatsApp(): void {

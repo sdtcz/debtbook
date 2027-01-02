@@ -53,6 +53,7 @@ import { deviceLocale } from '../lib/dates';
 import { formatDueMonthDay } from '../lib/dueDateFormat';
 import { weekCardDue } from '../lib/weekPrefs';
 import type { WeekCard as WeekCardType } from '../components/WeekCard';
+import type { InstallPromptCard as InstallPromptCardType } from '../components/InstallPrompt';
 
 interface Props {
   locked?: boolean;
@@ -155,13 +156,21 @@ export function HomePage({ locked, toast }: Props) {
   const [nudgeHidden, setNudgeHidden] = useState(false);
   // Spec 4: Sunday "your week" card. Its code (and the picture code) loads only on Sundays.
   const [WeekCard, setWeekCard] = useState<typeof WeekCardType | null>(null);
+  const [InstallCard, setInstallCard] = useState<typeof InstallPromptCardType | null>(null);
   const weekDue = !locked && total + rows.length > 0 && weekCardDue();
+  const installDue = !locked && rows.length >= 1;
   useEffect(() => {
     if (!weekDue || WeekCard) return;
     import('../components/WeekCard')
       .then((m) => setWeekCard(() => m.WeekCard))
       .catch(() => {});
   }, [weekDue, WeekCard]);
+  useEffect(() => {
+    if (!installDue || InstallCard) return;
+    import('../components/InstallPrompt')
+      .then((m) => setInstallCard(() => m.InstallPromptCard))
+      .catch(() => {});
+  }, [installDue, InstallCard]);
 
   const notify = (msg: string) => {
     if (toast) toast(msg);
@@ -893,6 +902,8 @@ export function HomePage({ locked, toast }: Props) {
               </div>
             </div>
           )}
+
+        {InstallCard && installDue && <InstallCard />}
 
         {!locked && !inviteHidden && rows.length >= 3 && (
           <div class="growth-card invite">

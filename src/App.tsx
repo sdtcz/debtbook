@@ -40,7 +40,7 @@ const SuppliersPage = lazyPage(() => import('./pages/suppliers/SupplierPages').t
 const SupplierFormPage = lazyPage(() => import('./pages/suppliers/SupplierPages').then((m) => m.SupplierFormPage));
 const SupplierDetailPage = lazyPage(() => import('./pages/suppliers/SupplierPages').then((m) => m.SupplierDetailPage));
 const SupplierEntryPage = lazyPage(() => import('./pages/suppliers/SupplierPages').then((m) => m.SupplierEntryPage));
-import { SignedOutPage } from './pages/SignedOutPage';
+const SignedOutPage = lazyPage(() => import('./pages/SignedOutPage').then((m) => m.SignedOutPage));
 // First-run only: kept out of the main bundle (precached by the service worker).
 const CustomerDetailPage = lazyPage(() => import('./pages/CustomerDetailPage').then((m) => m.CustomerDetailPage));
 const EntryFormPage = lazyPage(() => import('./pages/EntryFormPage').then((m) => m.EntryFormPage));

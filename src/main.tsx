@@ -18,6 +18,10 @@ captureAttribution();
 // /api/geo itself runs only once the app opens (App.tsx), never on the desktop landing.
 applyRegion();
 applySaveData();
+addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  (window as unknown as { b?: Event }).b = e;
+});
 
 registerSW({ immediate: true });
 

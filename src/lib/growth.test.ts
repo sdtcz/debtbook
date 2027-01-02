@@ -98,7 +98,7 @@ describe('invite + nudge', () => {
     const code = myRefCode();
     expect(code).toMatch(/^bb-[a-z0-9]{6}$/);
     expect(myRefCode()).toBe(code);
-    expect(buildInviteMessage()).toContain(`src=inv&ref=${code}`);
+    expect(buildInviteMessage()).toContain(`src=inv&ref=${code}&lang=en`);
   });
   it('the default (English) invite and UI strings are plain English, not Pidgin', () => {
     expect(buildInviteMessage()).toMatch(/^I use BashiBook to keep my credit book on my phone\./);

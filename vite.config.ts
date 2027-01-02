@@ -112,6 +112,7 @@ export default defineConfig({
           '**/assets/yo-*.js',
           '**/assets/LandingPage-*.js',
           '**/assets/LandingPage-*.css',
+          '**/assets/InstallPrompt-*.js',
           'favicon.ico',
           'icons/icon-512.png',
           'icons/icon-192.png',
